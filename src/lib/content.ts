@@ -1,10 +1,17 @@
+import { cache } from "react";
 import { DOCUMENT_KEYS, type Catalog, type DocumentKey } from "@/content/types";
 import seed from "@/content/seed.json";
 import { sql } from "@/lib/db";
 
 const fallback = seed as Catalog;
+const catalogMemo = globalThis as unknown as { siteCatalog?: Catalog };
 
-export async function getCatalog(): Promise<Catalog> {
+export function clearCatalogCache() {
+  catalogMemo.siteCatalog = undefined;
+}
+
+async function readCatalog(): Promise<Catalog> {
+  if (catalogMemo.siteCatalog) return catalogMemo.siteCatalog;
   const rows = await sql<{ key: string; value: unknown }>("select key, value from site_documents");
   const map = new Map(rows.map((row) => [row.key, row.value]));
   const catalog = { ...fallback };
@@ -14,15 +21,18 @@ export async function getCatalog(): Promise<Catalog> {
       (catalog as Record<string, unknown>)[key] = value;
     }
   }
+  catalogMemo.siteCatalog = catalog;
   return catalog;
 }
 
-export async function getPublicCatalog(): Promise<Catalog> {
+export const getCatalog = cache(readCatalog);
+
+export const getPublicCatalog = cache(async (): Promise<Catalog> => {
   const { getLocale } = await import("@/lib/locale");
   const { localizeCatalog } = await import("@/lib/i18n");
   const locale = await getLocale();
   return localizeCatalog(await getCatalog(), locale);
-}
+});
 
 export async function getDocument<K extends DocumentKey>(key: K): Promise<Catalog[K]> {
   const rows = await sql<{ value: Catalog[K] }>("select value from site_documents where key = $1", [key]);
@@ -36,6 +46,7 @@ export async function saveDocument(key: DocumentKey, value: unknown): Promise<vo
      on conflict (key) do update set value = excluded.value, updated_at = now()`,
     [key, JSON.stringify(value)],
   );
+  clearCatalogCache();
 }
 
 export function isDocumentKey(value: string): value is DocumentKey {

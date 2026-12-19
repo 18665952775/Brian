@@ -330,7 +330,16 @@ h1::after {
   min-height: 0;
   height: 100%;
 }
-.home-hero-photo img { min-height: 0; height: 100%; object-fit: cover; }
+.home-hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.home-hero-photo img.is-active { opacity: 1; }
 @media (max-width: 1500px) {
   .home-hero { aspect-ratio: 3421 / 1311.82; }
 }
@@ -1180,6 +1189,8 @@ h1::after {
 @media (max-width: 860px) {
   .scene-card-row, .case-card-row, .capability-band, .footer-inner { grid-template-columns: 1fr; }
   .home-hero, .home-hero .home-hero-photo, .home-hero-photo img { height: auto; min-height: 0; }
+  .home-hero-photo img { position: absolute; }
+  .home-hero-photo img.is-active { position: relative; }
   .home-hero { aspect-ratio: auto; }
   .home-hero-copy { margin-top: 96px; margin-bottom: 28px; width: calc(100% - 32px); }
   .hero-shift { top: 22px; transform: none; z-index: 3; }

@@ -26,10 +26,10 @@ export default async function HomePage() {
           <h1>{home.headline}</h1>
           <p className="lead">{home.lead}</p>
           <div className="hero-actions">
-            <Link className="btn" href="/contact">
+            <Link className="btn" href="/contact" prefetch>
               {home.primaryCta}
             </Link>
-            <Link className="btn secondary" href="/products">
+            <Link className="btn secondary" href="/products" prefetch>
               {home.secondaryCta}
             </Link>
           </div>

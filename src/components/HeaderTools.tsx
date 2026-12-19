@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { locales, type Locale } from "@/lib/locales";
 
@@ -15,7 +14,6 @@ export function HeaderTools({
   langLabel: string;
   onSwitch?: () => void;
 }) {
-  const router = useRouter();
   const menuId = useId();
   const searchId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -50,7 +48,7 @@ export function HeaderTools({
         body: JSON.stringify({ locale: next }),
       });
       onSwitch?.();
-      router.refresh();
+      window.location.reload();
     } finally {
       setPending(false);
     }

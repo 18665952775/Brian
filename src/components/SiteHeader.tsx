@@ -39,7 +39,7 @@ export function SiteHeader({
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link className="brand" href="/" onClick={closeMenu}>
+        <Link className="brand" href="/" prefetch onClick={closeMenu}>
           <img className="brand-logo" src="/brand/logo.svg" alt="" width={44} height={44} />
           <span className="brand-mark">{site.shortName}</span>
           <span className="brand-sub">{site.productLine}</span>
@@ -77,6 +77,7 @@ export function SiteHeader({
                 <div className="nav-item-row">
                   <Link
                     href={item.href}
+                    prefetch
                     aria-current={current ? "page" : undefined}
                     className={cta ? "nav-cta" : undefined}
                     onClick={closeMenu}
@@ -105,6 +106,7 @@ export function SiteHeader({
                       <Link
                         key={child.href}
                         href={child.href}
+                        prefetch
                         aria-current={pathname === child.href ? "page" : undefined}
                         onClick={closeMenu}
                       >

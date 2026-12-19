@@ -21,6 +21,13 @@ export function HeroCarousel({
   const count = slides.length;
 
   useEffect(() => {
+    for (const slide of slides) {
+      const image = new Image();
+      image.src = slide.src;
+    }
+  }, [slides]);
+
+  useEffect(() => {
     if (paused || count < 2) return;
     const timer = window.setInterval(() => {
       setIndex((current) => (current + 1) % count);
@@ -32,8 +39,6 @@ export function HeroCarousel({
     setIndex((next + count) % count);
   }
 
-  const slide = slides[index] ?? slides[0];
-
   return (
     <div
       className="hero-carousel"
@@ -41,13 +46,18 @@ export function HeroCarousel({
       onMouseLeave={() => setPaused(false)}
     >
       <figure className="photo home-hero-photo">
-        <img
-          src={slide.src}
-          alt={slide.alt}
-          width={slide.width}
-          height={slide.height}
-          decoding="async"
-        />
+        {slides.map((slide, slideIndex) => (
+          <img
+            key={slide.src}
+            src={slide.src}
+            alt={slideIndex === index ? slide.alt : ""}
+            width={slide.width}
+            height={slide.height}
+            decoding="async"
+            className={slideIndex === index ? "is-active" : undefined}
+            aria-hidden={slideIndex === index ? undefined : true}
+          />
+        ))}
         <figcaption>{sampleLabel}</figcaption>
       </figure>
       <button className="hero-shift hero-prev" type="button" aria-label={prevLabel} onClick={() => go(index - 1)}>
