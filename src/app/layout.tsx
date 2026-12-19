@@ -41,7 +41,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           跳到正文
         </a>
         <SiteHeader site={site} />
-        <p className="sample-bar">{site.sampleNotice}</p>
         <div id="main">{children}</div>
         <SiteFooter site={site} />
       </body>

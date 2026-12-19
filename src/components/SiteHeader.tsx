@@ -13,7 +13,7 @@ export function SiteHeader({ site }: { site: SiteContent }) {
     <header className="site-header">
       <div className="header-inner">
         <Link className="brand" href="/" onClick={() => setOpen(false)}>
-          <img className="brand-logo" src="/brand/logo.svg" alt="" width={36} height={36} />
+          <img className="brand-logo" src="/brand/logo.svg" alt="" width={44} height={44} />
           <span className="brand-mark">{site.shortName}</span>
           <span className="brand-sub">{site.productLine}</span>
         </Link>
