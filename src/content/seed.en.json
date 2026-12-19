@@ -175,6 +175,33 @@
   ],
   "solutions": [
     {
+      "slug": "smt",
+      "code": "S06",
+      "name": "SMT placement",
+      "summary": "For placement lines covering loading, programs, stencils, and post-reflow checks, with emphasis on feeder stations and board records.",
+      "body": "Placement lines change over quickly. Feeders, programs, and stencils must match the work order. The solution checks the feeder setup and program version before start, then writes SPI and post-reflow results back to the same panel or serial number. Sample solution.",
+      "pains": ["Feeders and programs no longer match after changeover", "Stencil versions are confirmed by word of mouth", "Post-reflow defects are hard to trace to a feeder station"],
+      "approach": ["Work order locks the program and stencil", "Loading scans the feeder station", "Inspection results bind to the panel"]
+    },
+    {
+      "slug": "power-bank",
+      "code": "S07",
+      "name": "Power banks",
+      "summary": "For cell sorting, assembly, aging, and packing, with emphasis on cell lots and finished serials.",
+      "body": "A power bank needs the cell lot, protection board, and aging result under one finished serial. A unit that has not finished aging or inspection cannot enter packing. Sample solution.",
+      "pains": ["Cell lots do not match finished units", "Aging results are written up afterwards", "Missed checks are hard to stop before packing"],
+      "approach": ["Bind cell lots to the work order", "Write aging results to the serial number", "Release check before packing"]
+    },
+    {
+      "slug": "logistics",
+      "code": "S08",
+      "name": "Warehouse logistics",
+      "summary": "For material receipt, kitting, and finished-goods shipping, with emphasis on lot location and work-order destination.",
+      "body": "Manufacturing logistics needs to answer which bin a lot is in, which work order received it, and when finished goods shipped. The solution makes receipt, putaway, kitting, and shipping actions that can be looked up later. Sample solution.",
+      "pains": ["Bin locations disagree with the books", "Kitting cannot find the matching work order", "Ship lots are written up afterwards"],
+      "approach": ["Bind lots at receipt", "Point kitting at the work order", "Scan finished lots at shipping"]
+    },
+    {
       "slug": "electronics",
       "code": "S01",
       "name": "Electronics assembly",

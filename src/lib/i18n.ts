@@ -15,6 +15,7 @@ const ui = {
     search: "搜索",
     searchPlaceholder: "搜索页面或内容",
     searchSubmit: "搜索",
+    submenu: "子菜单",
     langZh: "中文",
     langEn: "English",
     langLabel: "语言",
@@ -116,7 +117,7 @@ const ui = {
     heroNext: "下一张",
     heroSlide: "首屏影像",
     modulePanelTitle: "按现场动作进入对应模块",
-    industries: ["电子组装", "机加与模具", "离散装配", "装备制造", "批次型制造", "其他"],
+    industries: ["SMT贴片", "移动电源", "物流", "电子组装", "机加与模具", "离散装配", "装备制造", "批次型制造", "其他"],
   },
   en: {
     skip: "Skip to content",
@@ -126,6 +127,7 @@ const ui = {
     search: "Search",
     searchPlaceholder: "Search",
     searchSubmit: "Search",
+    submenu: "Submenu",
     langZh: "中文",
     langEn: "English",
     langLabel: "Language",
@@ -227,7 +229,7 @@ const ui = {
     heroNext: "Next image",
     heroSlide: "Hero image",
     modulePanelTitle: "Open the module for the shop-floor action",
-    industries: ["Electronics assembly", "Machining and tooling", "Discrete assembly", "Equipment manufacturing", "Batch manufacturing", "Other"],
+    industries: ["SMT placement", "Power banks", "Warehouse logistics", "Electronics assembly", "Machining and tooling", "Discrete assembly", "Equipment manufacturing", "Batch manufacturing", "Other"],
   },
 } as const;
 

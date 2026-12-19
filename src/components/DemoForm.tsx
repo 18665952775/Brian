@@ -3,7 +3,7 @@
 import { FormEvent, useState } from "react";
 import type { UiCopy } from "@/lib/i18n";
 
-const industryValues = ["电子组装", "机加与模具", "离散装配", "装备制造", "批次型制造", "其他"];
+const industryValues = ["SMT贴片", "移动电源", "物流", "电子组装", "机加与模具", "离散装配", "装备制造", "批次型制造", "其他"];
 
 export function DemoForm({ note, copy }: { note: string; copy: UiCopy }) {
   const [status, setStatus] = useState("");

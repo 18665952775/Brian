@@ -7,28 +7,39 @@ import { HeaderTools } from "@/components/HeaderTools";
 import type { SiteContent } from "@/content/types";
 import type { Locale } from "@/lib/locale";
 
+export type NavChild = { href: string; label: string };
+
 export function SiteHeader({
   site,
   locale,
+  childrenByHref,
   labels,
 }: {
   site: SiteContent;
   locale: Locale;
+  childrenByHref: Record<string, NavChild[]>;
   labels: {
     menuOpen: string;
     menuClose: string;
     navLabel: string;
     search: string;
     langLabel: string;
+    submenu: string;
   };
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState<string | null>(null);
+
+  function closeMenu() {
+    setOpen(false);
+    setExpanded(null);
+  }
 
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link className="brand" href="/" onClick={() => setOpen(false)}>
+        <Link className="brand" href="/" onClick={closeMenu}>
           <img className="brand-logo" src="/brand/logo.svg" alt="" width={44} height={44} />
           <span className="brand-mark">{site.shortName}</span>
           <span className="brand-sub">{site.productLine}</span>
@@ -44,18 +55,55 @@ export function SiteHeader({
         </button>
         <nav id="site-nav" className={open ? "nav open" : "nav"} aria-label={labels.navLabel}>
           {site.nav.map((item) => {
+            const children = childrenByHref[item.href] ?? [];
             const current = pathname === item.href || pathname.startsWith(`${item.href}/`);
             const cta = item.href === "/contact";
+            const submenuOpen = expanded === item.href;
             return (
-              <Link
+              <div
                 key={item.href}
-                href={item.href}
-                aria-current={current ? "page" : undefined}
-                className={cta ? "nav-cta" : undefined}
-                onClick={() => setOpen(false)}
+                className={children.length > 0 ? "nav-item has-sub" : "nav-item"}
               >
-                {item.label}
-              </Link>
+                <div className="nav-item-row">
+                  <Link
+                    href={item.href}
+                    aria-current={current ? "page" : undefined}
+                    className={cta ? "nav-cta" : undefined}
+                    onClick={closeMenu}
+                  >
+                    {item.label}
+                  </Link>
+                  {children.length > 0 ? (
+                    <button
+                      className="nav-sub-toggle"
+                      type="button"
+                      aria-expanded={submenuOpen}
+                      aria-controls={`nav-sub-${item.href.slice(1)}`}
+                      aria-label={`${labels.submenu}：${item.label}`}
+                      onClick={() => setExpanded((value) => (value === item.href ? null : item.href))}
+                    >
+                      <span aria-hidden="true">{submenuOpen ? "▴" : "▾"}</span>
+                    </button>
+                  ) : null}
+                </div>
+                {children.length > 0 ? (
+                  <div
+                    className={submenuOpen ? "nav-sub is-open" : "nav-sub"}
+                    id={`nav-sub-${item.href.slice(1)}`}
+                  >
+                    {children.map((child) => (
+                      <Link
+                        key={child.href}
+                        href={child.href}
+                        aria-current={pathname === child.href ? "page" : undefined}
+                        onClick={closeMenu}
+                      >
+                        {child.label}
+                      </Link>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
             );
           })}
           <div className="nav-tools">
@@ -63,16 +111,12 @@ export function SiteHeader({
               locale={locale}
               searchLabel={labels.search}
               langLabel={labels.langLabel}
-              onSwitch={() => setOpen(false)}
+              onSwitch={closeMenu}
             />
           </div>
         </nav>
         <div className="header-tools-desktop">
-          <HeaderTools
-            locale={locale}
-            searchLabel={labels.search}
-            langLabel={labels.langLabel}
-          />
+          <HeaderTools locale={locale} searchLabel={labels.search} langLabel={labels.langLabel} />
         </div>
       </div>
     </header>

@@ -47,12 +47,31 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <SiteHeader
           site={catalog.site}
           locale={locale}
+          childrenByHref={{
+            "/products": catalog.products.map((item) => ({
+              href: `/products/${item.slug}`,
+              label: item.name,
+            })),
+            "/solutions": catalog.solutions.map((item) => ({
+              href: `/solutions/${item.slug}`,
+              label: item.name,
+            })),
+            "/cases": catalog.cases.map((item) => ({
+              href: `/cases/${item.slug}`,
+              label: item.title,
+            })),
+            "/insights": catalog.insights.map((item) => ({
+              href: `/insights/${item.slug}`,
+              label: item.title,
+            })),
+          }}
           labels={{
             menuOpen: copy.menuOpen,
             menuClose: copy.menuClose,
             navLabel: copy.navLabel,
             search: copy.search,
             langLabel: copy.langLabel,
+            submenu: copy.submenu,
           }}
         />
         <div id="main">{children}</div>

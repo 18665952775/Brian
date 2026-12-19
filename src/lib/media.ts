@@ -61,6 +61,9 @@ const productPhotos: Record<string, PhotoRef> = {
 };
 
 const solutionPhotos: Record<string, PhotoRef> = {
+  smt: photos.line,
+  "power-bank": photos.factory,
+  logistics: photos.kitting,
   electronics: photos.line,
   machining: photos.machining,
   assembly: photos.factory,
