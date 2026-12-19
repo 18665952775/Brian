@@ -359,13 +359,13 @@ h1::after {
 .hero-next { right: 18px; }
 .hero-dots {
   position: absolute;
-  right: 28px;
-  left: auto;
-  bottom: 22px;
+  left: 50%;
+  right: auto;
+  bottom: 18px;
   z-index: 2;
   display: flex;
   gap: 8px;
-  transform: none;
+  transform: translateX(-50%);
 }
 .hero-dots button {
   width: 28px;
@@ -392,12 +392,18 @@ h1::after {
   position: relative;
   z-index: 1;
   width: min(640px, calc(100% - (var(--page-pad) * 2)));
-  margin: 48px var(--page-pad) 28px;
+  margin: 48px var(--page-pad) 62px;
   padding: 28px 28px 24px;
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.9);
 }
 .home-hero .lead { color: var(--ink-soft); }
+@media (max-width: 1439px) {
+  .home-hero-copy {
+    margin-top: 14px;
+    margin-bottom: 52px;
+  }
+}
 .home-modules { padding-top: 56px; padding-bottom: 12px; }
 .home-modules .hero-entries {
   width: 100%;
@@ -1175,7 +1181,7 @@ h1::after {
   .scene-card-row, .case-card-row, .capability-band, .footer-inner { grid-template-columns: 1fr; }
   .home-hero, .home-hero .home-hero-photo, .home-hero-photo img { height: auto; min-height: 0; }
   .home-hero { aspect-ratio: auto; }
-  .home-hero-copy { margin-top: 96px; width: calc(100% - 32px); }
+  .home-hero-copy { margin-top: 96px; margin-bottom: 28px; width: calc(100% - 32px); }
   .hero-shift { top: 22px; transform: none; z-index: 3; }
   .hero-dots { top: 28px; right: auto; left: 50%; bottom: auto; z-index: 3; transform: translateX(-50%); }
   .home-hero .home-hero-photo figcaption { left: 16px; right: auto; top: 74px; }
