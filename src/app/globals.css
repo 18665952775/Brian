@@ -9,7 +9,7 @@
   --line-strong: #e0e0e0;
   --accent: #b01245;
   --accent-deep: #8e0d36;
-  --max: 1180px;
+  --page-pad: clamp(20px, 3.6vw, 64px);
   --header-h: 68px;
   --sans: var(--font-sans), "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   --mono: var(--font-mono), ui-monospace, monospace;
@@ -52,8 +52,9 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 
 .header-inner {
-  width: min(var(--max), calc(100% - 48px));
-  margin: 0 auto;
+  width: 100%;
+  margin: 0;
+  padding: 0 var(--page-pad);
   min-height: var(--header-h);
   display: flex;
   align-items: center;
@@ -106,17 +107,17 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 
 .sample-bar {
-  width: min(var(--max), calc(100% - 48px));
-  margin: 0 auto;
-  padding: 12px 0 0;
+  width: 100%;
+  margin: 0;
+  padding: 12px var(--page-pad) 0;
   color: var(--muted);
   font-size: 12px;
 }
 
 .shell {
-  width: min(var(--max), calc(100% - 48px));
-  margin: 0 auto;
-  padding: 36px 0 64px;
+  width: 100%;
+  margin: 0;
+  padding: 36px var(--page-pad) 64px;
 }
 
 .kicker {
@@ -220,7 +221,11 @@ h1::after {
 
 .band { padding: 64px 0; }
 .band.alt { background: var(--bg-soft); }
-.band-inner { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+.band-inner {
+  width: 100%;
+  margin: 0;
+  padding: 0 var(--page-pad);
+}
 
 .section-head {
   text-align: center;
@@ -419,13 +424,14 @@ h1::after {
 .facts th, .facts td { text-align: left; vertical-align: top; padding: 16px 18px; border-bottom: 1px solid var(--line); }
 .facts th { width: 28%; color: var(--muted); font-weight: 500; white-space: nowrap; }
 
+.prose { max-width: 46em; }
 .prose h2 { margin: 24px 0 10px; font-size: 22px; }
 .prose h2:first-child { margin-top: 0; }
 .prose p { color: var(--ink-soft); }
 .panel .text-link { display: inline-block; margin-top: 16px; }
 .meta-line { margin-top: 12px; font-size: 13px; color: var(--muted); }
 
-.form { display: grid; gap: 14px; }
+.form { display: grid; gap: 14px; max-width: 42em; }
 .form label, .studio label { display: grid; gap: 6px; font-size: 14px; color: var(--ink-soft); }
 .form input, .form textarea, .form select,
 .studio input, .studio textarea, .studio select {
@@ -441,9 +447,9 @@ h1::after {
 
 .site-footer { background: #ebebeb; }
 .footer-inner {
-  width: min(var(--max), calc(100% - 48px));
-  margin: 0 auto;
-  padding: 40px 0 28px;
+  width: 100%;
+  margin: 0;
+  padding: 40px var(--page-pad) 28px;
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: 28px;
@@ -454,7 +460,7 @@ h1::after {
 .sample-note { margin-top: 14px; color: var(--muted) !important; font-size: 12px !important; }
 
 .studio-banner { background: #faf4f6; border-bottom: 1px solid var(--line); color: var(--ink-soft); font-size: 13px; }
-.studio-banner p { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; padding: 10px 0; }
+.studio-banner p { width: 100%; margin: 0; padding: 10px var(--page-pad); }
 .studio-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 24px; }
 .studio-nav a {
   border: 1px solid var(--line-strong);
@@ -469,6 +475,7 @@ h1::after {
   gap: 14px;
   margin-top: 16px;
   padding: 20px;
+  max-width: 52em;
   border-radius: 16px;
   background: #fff;
   box-shadow: var(--shadow);
