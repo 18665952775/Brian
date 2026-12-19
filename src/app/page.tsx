@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { HeroCarousel } from "@/components/HeroCarousel";
+import { ModuleSwitch } from "@/components/ModuleSwitch";
 import { Photo } from "@/components/Photo";
 import { getPublicCatalog } from "@/lib/content";
 import { getUi } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
-import { casePhoto, photos, solutionPhoto } from "@/lib/media";
+import { casePhoto, homeModulePhoto, photos, solutionPhoto } from "@/lib/media";
 
 export default async function HomePage() {
   const locale = await getLocale();
@@ -40,19 +41,19 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="module-panel">
-        <Photo photo={photos.kitting} className="module-panel-photo" />
-        <div className="module-panel-copy">
-          <h2>{copy.modulePanelTitle}</h2>
-          <nav className="module-panel-links" aria-label={copy.heroEntries}>
-            {products.map((item) => (
-              <Link href={`/products/${item.slug}`} key={item.slug}>
-                {item.name}
-              </Link>
-            ))}
-          </nav>
-        </div>
-      </section>
+      <ModuleSwitch
+        title={copy.modulePanelTitle}
+        tabLabel={copy.heroEntries}
+        entryLabel={copy.enterModule}
+        sampleLabel={copy.sampleImage}
+        items={products.map((item) => ({
+          slug: item.slug,
+          name: item.name,
+          summary: item.summary,
+          capabilities: item.capabilities,
+          photo: homeModulePhoto(item.slug),
+        }))}
+      />
 
       <section className="band">
         <div className="band-inner">

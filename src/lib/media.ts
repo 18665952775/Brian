@@ -116,6 +116,20 @@ export function productPhoto(slug: string) {
   return photoFor(productPhotos, slug, photos.line);
 }
 
+const homeModulePhotos: Record<string, PhotoRef> = {
+  planning: photos.desk,
+  execution: photos.line,
+  material: photos.kitting,
+  quality: photos.quality,
+  equipment: photos.machining,
+  integration: photos.pda,
+  kanban: photos.factory,
+};
+
+export function homeModulePhoto(slug: string) {
+  return photoFor(homeModulePhotos, slug, photos.line);
+}
+
 export function solutionPhoto(slug: string) {
   return photoFor(solutionPhotos, slug);
 }
