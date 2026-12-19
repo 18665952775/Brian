@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-未设置 `DATABASE_URL` 时，开发服务器使用本地 PGlite，数据目录为 `.pglite/`。
+开发服务器启动后会预先编译主要页面、详情页和内容管理页，避免第一次点进这些页面时再等待编译。未设置 `DATABASE_URL` 时，开发服务器使用本地 PGlite，数据目录为 `.pglite/`。
 
 ## 更新内容
 
