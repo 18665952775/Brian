@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DemoForm } from "@/components/DemoForm";
+import { PageHero } from "@/components/PageHero";
 import { getCatalog } from "@/lib/content";
 
 export const metadata: Metadata = { title: "预约演示" };
@@ -8,13 +9,32 @@ export default async function ContactPage() {
   const { contactPage, site } = await getCatalog();
   return (
     <main>
-      <section className="page-hero">
-        <div className="shell">
-          <p className="kicker">{contactPage.kicker}</p>
-          <h1>{contactPage.headline}</h1>
-          <p className="lead">{contactPage.lead}</p>
-        </div>
-      </section>
+      <PageHero
+        kicker={contactPage.kicker}
+        title={contactPage.headline}
+        lead={contactPage.lead}
+        plateLabel="联系方式 · 示例"
+        plate={
+          <div className="plate-facts">
+            <p>
+              <span>主体</span>
+              {site.legalName}
+            </p>
+            <p>
+              <span>电话</span>
+              {site.contactPhone}
+            </p>
+            <p>
+              <span>邮箱</span>
+              {site.contactEmail}
+            </p>
+            <p>
+              <span>时间</span>
+              {site.contactHours}
+            </p>
+          </div>
+        }
+      />
       <div className="shell detail">
         <div className="form-panel">
           <DemoForm note={contactPage.formNote} />

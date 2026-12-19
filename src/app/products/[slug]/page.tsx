@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageHero } from "@/components/PageHero";
 import { getDocument } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -20,19 +21,30 @@ export default async function ProductDetailPage({ params }: Props) {
 
   return (
     <main>
-      <section className="page-hero">
-        <div className="shell">
-          <p className="kicker">{item.code} · 产品模块</p>
-          <h1>{item.name}</h1>
-          <p className="lead">{item.summary}</p>
+      <PageHero
+        kicker={`${item.code} · 产品模块`}
+        title={item.name}
+        lead={item.summary}
+        plateLabel="本模块能力"
+        plate={
+          <ol className="plate-list">
+            {item.capabilities.map((line, index) => (
+              <li key={line}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                {line}
+              </li>
+            ))}
+          </ol>
+        }
+        nav={
           <nav className="subnav" aria-label="本页内容">
             <a href="#intro">模块说明</a>
             <a href="#capability">能力</a>
             <a href="#result">现场结果</a>
             <Link href="/contact">预约演示</Link>
           </nav>
-        </div>
-      </section>
+        }
+      />
       <div className="shell detail">
         <div className="panel prose" id="intro">
           <h2>模块说明</h2>

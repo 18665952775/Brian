@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHero } from "@/components/PageHero";
 import { getCatalog } from "@/lib/content";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -10,13 +11,28 @@ export default async function AboutPage() {
   const { about, site } = await getCatalog();
   return (
     <main>
-      <section className="page-hero">
-        <div className="shell">
-          <p className="kicker">{about.kicker}</p>
-          <h1>{about.headline}</h1>
-          <p className="lead">{about.lead}</p>
-        </div>
-      </section>
+      <PageHero
+        kicker={about.kicker}
+        title={about.headline}
+        lead={about.lead}
+        plateLabel="主体信息 · 示例站点"
+        plate={
+          <div className="plate-facts">
+            <p>
+              <span>法定名称</span>
+              {site.legalName}
+            </p>
+            <p>
+              <span>简称</span>
+              {site.shortName}
+            </p>
+            <p>
+              <span>产品线</span>
+              {site.productLine}
+            </p>
+          </div>
+        }
+      />
       <div className="shell">
         <table className="facts">
           <tbody>

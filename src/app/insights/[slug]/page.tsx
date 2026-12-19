@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PageHero } from "@/components/PageHero";
 import { getDocument } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -19,14 +20,29 @@ export default async function InsightDetailPage({ params }: Props) {
 
   return (
     <main>
-      <section className="page-hero">
-        <div className="shell">
-          <p className="kicker">{item.category} · 示例稿件</p>
-          <h1>{item.title}</h1>
-          <p className="meta-line">{item.date}</p>
-          <p className="lead">{item.summary}</p>
-        </div>
-      </section>
+      <PageHero
+        kicker={`${item.category} · 示例稿件`}
+        title={item.title}
+        meta={item.date}
+        lead={item.summary}
+        plateLabel="稿件信息"
+        plate={
+          <div className="plate-facts">
+            <p>
+              <span>日期</span>
+              {item.date}
+            </p>
+            <p>
+              <span>栏目</span>
+              {item.category}
+            </p>
+            <p>
+              <span>状态</span>
+              示例稿件，供排版使用
+            </p>
+          </div>
+        }
+      />
       <div className="shell">
         <div className="panel prose">
           <p>{item.body}</p>
