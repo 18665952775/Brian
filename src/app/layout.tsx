@@ -52,8 +52,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             menuClose: copy.menuClose,
             navLabel: copy.navLabel,
             search: copy.search,
-            searchPlaceholder: copy.searchPlaceholder,
-            searchSubmit: copy.searchSubmit,
             langLabel: copy.langLabel,
           }}
         />

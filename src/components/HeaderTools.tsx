@@ -6,18 +6,12 @@ import { locales, type Locale } from "@/lib/locales";
 
 export function HeaderTools({
   locale,
-  searchId,
   searchLabel,
-  searchPlaceholder,
-  searchSubmit,
   langLabel,
   onSwitch,
 }: {
   locale: Locale;
-  searchId: string;
   searchLabel: string;
-  searchPlaceholder: string;
-  searchSubmit: string;
   langLabel: string;
   onSwitch?: () => void;
 }) {
@@ -63,13 +57,12 @@ export function HeaderTools({
 
   return (
     <div className="header-tools">
-      <form className="header-search" action="/search" method="get" role="search">
-        <label className="sr-only" htmlFor={searchId}>
-          {searchLabel}
-        </label>
-        <input id={searchId} name="q" type="search" placeholder={searchPlaceholder} />
-        <button type="submit">{searchSubmit}</button>
-      </form>
+      <a className="header-search" href="/search" aria-label={searchLabel} onClick={() => onSwitch?.()}>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+          <path d="M16 16.5 20.5 21" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      </a>
       <div className="lang-menu" ref={rootRef}>
         <button
           className="lang-menu-button"

@@ -19,8 +19,6 @@ export function SiteHeader({
     menuClose: string;
     navLabel: string;
     search: string;
-    searchPlaceholder: string;
-    searchSubmit: string;
     langLabel: string;
   };
 }) {
@@ -63,10 +61,7 @@ export function SiteHeader({
           <div className="nav-tools">
             <HeaderTools
               locale={locale}
-              searchId="site-search-menu"
               searchLabel={labels.search}
-              searchPlaceholder={labels.searchPlaceholder}
-              searchSubmit={labels.searchSubmit}
               langLabel={labels.langLabel}
               onSwitch={() => setOpen(false)}
             />
@@ -75,10 +70,7 @@ export function SiteHeader({
         <div className="header-tools-desktop">
           <HeaderTools
             locale={locale}
-            searchId="site-search"
             searchLabel={labels.search}
-            searchPlaceholder={labels.searchPlaceholder}
-            searchSubmit={labels.searchSubmit}
             langLabel={labels.langLabel}
           />
         </div>

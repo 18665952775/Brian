@@ -44,6 +44,20 @@ export default async function HomePage() {
         ))}
       </nav>
 
+      <section className="module-panel">
+        <Photo photo={photos.kitting} className="module-panel-photo" />
+        <div className="module-panel-copy">
+          <h2>{copy.modulePanelTitle}</h2>
+          <nav className="module-panel-links" aria-label={copy.heroEntries}>
+            {products.map((item) => (
+              <Link href={`/products/${item.slug}`} key={item.slug}>
+                {item.name}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </section>
+
       <section className="band">
         <div className="band-inner">
           <div className="section-head">
