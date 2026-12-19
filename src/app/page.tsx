@@ -36,13 +36,21 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <nav className="hero-entries" aria-label={copy.heroEntries}>
-        {products.map((item) => (
-          <Link href={`/products/${item.slug}`} key={item.slug}>
-            {item.name}
-          </Link>
-        ))}
-      </nav>
+      <section className="band home-modules">
+        <div className="band-inner">
+          <div className="section-head">
+            <h2>{copy.products}</h2>
+            <p className="section-note">{copy.productsNote}</p>
+          </div>
+          <nav className="hero-entries" aria-label={copy.heroEntries}>
+            {products.map((item) => (
+              <Link href={`/products/${item.slug}`} key={item.slug}>
+                {item.name}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </section>
 
       <section className="module-panel">
         <Photo photo={photos.kitting} className="module-panel-photo" />

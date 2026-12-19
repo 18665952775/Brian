@@ -56,13 +56,23 @@ export function SiteHeader({
         <nav id="site-nav" className={open ? "nav open" : "nav"} aria-label={labels.navLabel}>
           {site.nav.map((item) => {
             const children = childrenByHref[item.href] ?? [];
-            const current = pathname === item.href || pathname.startsWith(`${item.href}/`);
+            const current =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname === item.href || pathname.startsWith(`${item.href}/`);
             const cta = item.href === "/contact";
             const submenuOpen = expanded === item.href;
             return (
               <div
                 key={item.href}
-                className={children.length > 0 ? "nav-item has-sub" : "nav-item"}
+                className={[
+                  "nav-item",
+                  children.length > 0 ? "has-sub" : "",
+                  item.href === "/solutions" ? "nav-solutions" : "",
+                  item.href === "/cases" || item.href === "/insights" ? "nav-wide" : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
               >
                 <div className="nav-item-row">
                   <Link

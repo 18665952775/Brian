@@ -11,6 +11,7 @@
     "contactHours": "工作日 09:00–18:00（示例）",
     "footerNote": "制造执行系统 · 示例站点",
     "nav": [
+      { "href": "/", "label": "首页" },
       { "href": "/products", "label": "产品模块" },
       { "href": "/solutions", "label": "行业方案" },
       { "href": "/cases", "label": "客户案例" },
