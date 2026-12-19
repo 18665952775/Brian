@@ -13,8 +13,13 @@ export function SiteHeader({ site }: { site: SiteContent }) {
     <header className="site-header">
       <div className="header-inner">
         <Link className="brand" href="/" onClick={() => setOpen(false)}>
-          <span className="brand-mark">{site.shortName}</span>
-          <span className="brand-sub">{site.productLine} · 制造执行</span>
+          <span className="brand-mark-icon" aria-hidden="true">
+            <span />
+          </span>
+          <span className="brand-copy">
+            <span className="brand-mark">{site.shortName}</span>
+            <span className="brand-sub">{site.productLine} · 制造执行</span>
+          </span>
         </Link>
         <button
           className="menu-btn"

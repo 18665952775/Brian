@@ -6,21 +6,32 @@ export const metadata: Metadata = { title: "资讯" };
 
 export default async function InsightsPage() {
   const { insightsIntro, insights } = await getCatalog();
+  const [featured, ...rest] = insights;
   return (
-    <main className="shell">
-      <header className="page-intro">
-        <p className="kicker">{insightsIntro.kicker}</p>
-        <h1>{insightsIntro.headline}</h1>
-        <p className="lead">{insightsIntro.lead}</p>
-      </header>
-      <div className="index">
-        {insights.map((item) => (
-          <Link href={`/insights/${item.slug}`} key={item.slug}>
-            <span className="code">{item.date}</span>
-            <h3>{item.title}</h3>
-            <p>{item.summary}</p>
+    <main>
+      <section className="page-hero">
+        <div className="shell">
+          <p className="kicker">{insightsIntro.kicker}</p>
+          <h1>{insightsIntro.headline}</h1>
+          <p className="lead">{insightsIntro.lead}</p>
+        </div>
+      </section>
+      <div className="shell news-grid">
+        {featured ? (
+          <Link className="news-card" href={`/insights/${featured.slug}`}>
+            <span className="code">{featured.date}</span>
+            <h3>{featured.title}</h3>
+            <p>{featured.summary}</p>
           </Link>
-        ))}
+        ) : null}
+        <div className="news-side">
+          {rest.map((item) => (
+            <Link href={`/insights/${item.slug}`} key={item.slug}>
+              <time>{item.date}</time>
+              <strong>{item.title}</strong>
+            </Link>
+          ))}
+        </div>
       </div>
     </main>
   );

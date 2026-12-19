@@ -19,21 +19,30 @@ export default async function ProductDetailPage({ params }: Props) {
   if (!item) notFound();
 
   return (
-    <main className="shell">
-      <p className="kicker">
-        {item.code} · 产品模块
-      </p>
-      <h1>{item.name}</h1>
-      <p className="lead">{item.summary}</p>
-      <div className="detail section">
-        <div className="prose">
-          <p>{item.body}</p>
-          <p>
-            <Link href="/contact">预约演示这一模块</Link>
-          </p>
+    <main>
+      <section className="page-hero">
+        <div className="shell">
+          <p className="kicker">{item.code} · 产品模块</p>
+          <h1>{item.name}</h1>
+          <p className="lead">{item.summary}</p>
+          <nav className="subnav" aria-label="本页内容">
+            <a href="#intro">模块说明</a>
+            <a href="#capability">能力</a>
+            <a href="#result">现场结果</a>
+            <Link href="/contact">预约演示</Link>
+          </nav>
         </div>
-        <aside>
-          <div className="side-list">
+      </section>
+      <div className="shell detail">
+        <div className="panel prose" id="intro">
+          <h2>模块说明</h2>
+          <p>{item.body}</p>
+          <Link className="text-link" href="/contact">
+            预约演示这一模块
+          </Link>
+        </div>
+        <aside className="side-stack">
+          <div className="side-card" id="capability">
             <h2>能力</h2>
             <ul>
               {item.capabilities.map((line) => (
@@ -41,7 +50,7 @@ export default async function ProductDetailPage({ params }: Props) {
               ))}
             </ul>
           </div>
-          <div className="side-list">
+          <div className="side-card" id="result">
             <h2>现场结果</h2>
             <ul>
               {item.outcomes.map((line) => (

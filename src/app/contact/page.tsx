@@ -7,15 +7,19 @@ export const metadata: Metadata = { title: "预约演示" };
 export default async function ContactPage() {
   const { contactPage, site } = await getCatalog();
   return (
-    <main className="shell">
-      <header className="page-intro">
-        <p className="kicker">{contactPage.kicker}</p>
-        <h1>{contactPage.headline}</h1>
-        <p className="lead">{contactPage.lead}</p>
-      </header>
-      <div className="detail section">
-        <DemoForm note={contactPage.formNote} />
-        <aside className="side-list">
+    <main>
+      <section className="page-hero">
+        <div className="shell">
+          <p className="kicker">{contactPage.kicker}</p>
+          <h1>{contactPage.headline}</h1>
+          <p className="lead">{contactPage.lead}</p>
+        </div>
+      </section>
+      <div className="shell detail">
+        <div className="form-panel">
+          <DemoForm note={contactPage.formNote} />
+        </div>
+        <aside className="side-card">
           <h2>{site.legalName}</h2>
           <ul>
             <li>{site.contactPhone}</li>

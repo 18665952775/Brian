@@ -18,18 +18,21 @@ export default async function SolutionDetailPage({ params }: Props) {
   if (!item) notFound();
 
   return (
-    <main className="shell">
-      <p className="kicker">
-        {item.code} · 行业方案 · 示例
-      </p>
-      <h1>{item.name}</h1>
-      <p className="lead">{item.summary}</p>
-      <div className="detail section">
-        <div className="prose">
+    <main>
+      <section className="page-hero">
+        <div className="shell">
+          <p className="kicker">{item.code} · 行业方案 · 示例</p>
+          <h1>{item.name}</h1>
+          <p className="lead">{item.summary}</p>
+        </div>
+      </section>
+      <div className="shell detail">
+        <div className="panel prose">
+          <h2>方案说明</h2>
           <p>{item.body}</p>
         </div>
-        <aside>
-          <div className="side-list">
+        <aside className="side-stack">
+          <div className="side-card">
             <h2>常见现场问题</h2>
             <ul>
               {item.pains.map((line) => (
@@ -37,7 +40,7 @@ export default async function SolutionDetailPage({ params }: Props) {
               ))}
             </ul>
           </div>
-          <div className="side-list">
+          <div className="side-card">
             <h2>实施时先对齐</h2>
             <ul>
               {item.approach.map((line) => (

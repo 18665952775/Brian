@@ -9,29 +9,33 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AboutPage() {
   const { about, site } = await getCatalog();
   return (
-    <main className="shell">
-      <header className="page-intro">
-        <p className="kicker">{about.kicker}</p>
-        <h1>{about.headline}</h1>
-        <p className="lead">{about.lead}</p>
-      </header>
-      <table className="facts section">
-        <tbody>
-          {about.facts.map((fact) => (
-            <tr key={fact.label}>
-              <th>{fact.label}</th>
-              <td>{fact.label === "法定名称" ? site.legalName : fact.value}</td>
-            </tr>
+    <main>
+      <section className="page-hero">
+        <div className="shell">
+          <p className="kicker">{about.kicker}</p>
+          <h1>{about.headline}</h1>
+          <p className="lead">{about.lead}</p>
+        </div>
+      </section>
+      <div className="shell">
+        <table className="facts">
+          <tbody>
+            {about.facts.map((fact) => (
+              <tr key={fact.label}>
+                <th>{fact.label}</th>
+                <td>{fact.label === "法定名称" ? site.legalName : fact.value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div className="value-grid" style={{ marginTop: 20 }}>
+          {about.sections.map((section) => (
+            <article className="value-card" key={section.title}>
+              <h3>{section.title}</h3>
+              <p>{section.body}</p>
+            </article>
           ))}
-        </tbody>
-      </table>
-      <div className="principles section">
-        {about.sections.map((section) => (
-          <article className="principle" key={section.title}>
-            <h3>{section.title}</h3>
-            <p>{section.body}</p>
-          </article>
-        ))}
+        </div>
       </div>
     </main>
   );

@@ -8,11 +8,7 @@ export function SiteFooter({ site }: { site: SiteContent }) {
           <p className="footer-legal">{site.legalName}</p>
           <p>{site.tagline}</p>
           <p>{site.footerNote}</p>
-          <div className="title-block" aria-hidden="true">
-            <div>图号 SY-MES</div>
-            <div>文本 示例</div>
-            <div>语言 简体中文</div>
-          </div>
+          <p className="sample-note">{site.sampleNotice}</p>
         </div>
         <div>
           <p>{site.contactPhone}</p>

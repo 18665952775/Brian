@@ -18,15 +18,19 @@ export default async function InsightDetailPage({ params }: Props) {
   if (!item) notFound();
 
   return (
-    <main className="shell">
-      <p className="kicker">
-        {item.category} · 示例稿件
-      </p>
-      <h1>{item.title}</h1>
-      <p className="meta-line">{item.date}</p>
-      <p className="lead">{item.summary}</p>
-      <div className="prose section">
-        <p>{item.body}</p>
+    <main>
+      <section className="page-hero">
+        <div className="shell">
+          <p className="kicker">{item.category} · 示例稿件</p>
+          <h1>{item.title}</h1>
+          <p className="meta-line">{item.date}</p>
+          <p className="lead">{item.summary}</p>
+        </div>
+      </section>
+      <div className="shell">
+        <div className="panel prose">
+          <p>{item.body}</p>
+        </div>
       </div>
     </main>
   );
