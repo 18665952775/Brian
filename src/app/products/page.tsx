@@ -12,7 +12,7 @@ export default async function ProductsPage() {
     <main>
       <section className="hero-stage">
         <div className="shell hero">
-          <div>
+          <div className="hero-copy">
             <p className="kicker">{productsIntro.kicker}</p>
             <h1>{productsIntro.headline}</h1>
             <p className="lead">{productsIntro.lead}</p>

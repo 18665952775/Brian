@@ -12,7 +12,7 @@ export default async function HomePage() {
     <main>
       <section className="hero-stage">
         <div className="shell hero">
-          <div>
+          <div className="hero-copy">
             <p className="kicker">{home.kicker}</p>
             <h1>{home.headline}</h1>
             <p className="lead">{home.lead}</p>
