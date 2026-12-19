@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
 import { getDocument } from "@/lib/content";
+import { insightPhoto } from "@/lib/media";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -26,22 +27,8 @@ export default async function InsightDetailPage({ params }: Props) {
         meta={item.date}
         lead={item.summary}
         plateLabel="稿件信息"
-        plate={
-          <div className="plate-facts">
-            <p>
-              <span>日期</span>
-              {item.date}
-            </p>
-            <p>
-              <span>栏目</span>
-              {item.category}
-            </p>
-            <p>
-              <span>状态</span>
-              示例稿件，供排版使用
-            </p>
-          </div>
-        }
+        plate={null}
+        image={insightPhoto(item.slug)}
       />
       <div className="shell">
         <div className="panel prose">

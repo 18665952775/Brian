@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
 import { getDocument } from "@/lib/content";
+import { productPhoto } from "@/lib/media";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -26,16 +27,8 @@ export default async function ProductDetailPage({ params }: Props) {
         title={item.name}
         lead={item.summary}
         plateLabel="本模块能力"
-        plate={
-          <ol className="plate-list">
-            {item.capabilities.map((line, index) => (
-              <li key={line}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                {line}
-              </li>
-            ))}
-          </ol>
-        }
+        plate={null}
+        image={productPhoto(item.slug)}
         nav={
           <nav className="subnav" aria-label="本页内容">
             <a href="#intro">模块说明</a>

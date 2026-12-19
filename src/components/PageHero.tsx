@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { Photo } from "@/components/Photo";
+import type { PhotoRef } from "@/lib/media";
 
 export function PageHero({
   kicker,
@@ -8,6 +10,7 @@ export function PageHero({
   nav,
   plateLabel,
   plate,
+  image,
 }: {
   kicker: string;
   title: string;
@@ -16,6 +19,7 @@ export function PageHero({
   nav?: ReactNode;
   plateLabel: string;
   plate: ReactNode;
+  image?: PhotoRef;
 }) {
   return (
     <section className="tech-hero">
@@ -27,10 +31,14 @@ export function PageHero({
           {lead ? <p className="lead">{lead}</p> : null}
           {nav}
         </div>
-        <aside className="hero-plate">
-          <p className="plate-label">{plateLabel}</p>
-          {plate}
-        </aside>
+        {image ? (
+          <Photo photo={image} priority className="hero-photo" />
+        ) : (
+          <aside className="hero-plate">
+            <p className="plate-label">{plateLabel}</p>
+            {plate}
+          </aside>
+        )}
       </div>
     </section>
   );

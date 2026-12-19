@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
+import { Photo } from "@/components/Photo";
 import { getCatalog } from "@/lib/content";
+import { photos } from "@/lib/media";
 
 export async function generateMetadata(): Promise<Metadata> {
   const about = await getCatalog();
@@ -16,24 +18,11 @@ export default async function AboutPage() {
         title={about.headline}
         lead={about.lead}
         plateLabel="主体信息 · 示例站点"
-        plate={
-          <div className="plate-facts">
-            <p>
-              <span>法定名称</span>
-              {site.legalName}
-            </p>
-            <p>
-              <span>简称</span>
-              {site.shortName}
-            </p>
-            <p>
-              <span>产品线</span>
-              {site.productLine}
-            </p>
-          </div>
-        }
+        plate={null}
+        image={photos.factory}
       />
       <div className="shell">
+        <Photo photo={photos.desk} className="about-photo" />
         <table className="facts">
           <tbody>
             {about.facts.map((fact) => (

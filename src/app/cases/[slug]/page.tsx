@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
 import { getDocument } from "@/lib/content";
+import { casePhoto } from "@/lib/media";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -26,22 +27,8 @@ export default async function CaseDetailPage({ params }: Props) {
         meta={`${item.industry} · ${item.location}`}
         lead={item.summary}
         plateLabel="案例信息 · 示例"
-        plate={
-          <div className="plate-facts">
-            <p>
-              <span>行业</span>
-              {item.industry}
-            </p>
-            <p>
-              <span>地点</span>
-              {item.location}
-            </p>
-            <p>
-              <span>说明</span>
-              示例叙述，非真实客户
-            </p>
-          </div>
-        }
+        plate={null}
+        image={casePhoto(item.slug)}
       />
       <div className="shell detail">
         <div className="panel prose">

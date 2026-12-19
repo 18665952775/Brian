@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
 import { getDocument } from "@/lib/content";
+import { solutionPhoto } from "@/lib/media";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,16 +26,8 @@ export default async function SolutionDetailPage({ params }: Props) {
         title={item.name}
         lead={item.summary}
         plateLabel="实施时先对齐"
-        plate={
-          <ol className="plate-list">
-            {item.approach.map((line, index) => (
-              <li key={line}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                {line}
-              </li>
-            ))}
-          </ol>
-        }
+        plate={null}
+        image={solutionPhoto(item.slug)}
       />
       <div className="shell detail">
         <div className="panel prose">
