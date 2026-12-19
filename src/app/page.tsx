@@ -21,18 +21,18 @@ export default async function HomePage() {
           nextLabel={copy.heroNext}
           dotLabel={copy.heroSlide}
         />
-        <div className="home-hero-copy">
-          <p className="kicker">{home.kicker}</p>
-          <h1>{home.headline}</h1>
-          <p className="lead">{home.lead}</p>
-          <div className="hero-actions">
-            <Link className="btn" href="/contact" prefetch>
-              {home.primaryCta}
-            </Link>
-            <Link className="btn secondary" href="/products" prefetch>
-              {home.secondaryCta}
-            </Link>
-          </div>
+      </section>
+      <section className="home-hero-copy">
+        <p className="kicker">{home.kicker}</p>
+        <h1>{home.headline}</h1>
+        <p className="lead">{home.lead}</p>
+        <div className="hero-actions">
+          <Link className="btn" href="/contact" prefetch>
+            {home.primaryCta}
+          </Link>
+          <Link className="btn secondary" href="/products" prefetch>
+            {home.secondaryCta}
+          </Link>
         </div>
       </section>
 
