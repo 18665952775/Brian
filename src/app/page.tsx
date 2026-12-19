@@ -14,26 +14,14 @@ export default async function HomePage() {
   return (
     <main>
       <section className="home-hero">
+        <h1 className="sr-only">{home.headline}</h1>
         <HeroCarousel
-          slides={[photos.factory, photos.line, photos.machining, photos.desk]}
+          slides={[photos.digitalWorkshop, photos.bigData, photos.iot, photos.agv]}
           sampleLabel={copy.sampleImage}
           prevLabel={copy.heroPrev}
           nextLabel={copy.heroNext}
           dotLabel={copy.heroSlide}
         />
-      </section>
-      <section className="home-hero-copy">
-        <p className="kicker">{home.kicker}</p>
-        <h1>{home.headline}</h1>
-        <p className="lead">{home.lead}</p>
-        <div className="hero-actions">
-          <Link className="btn" href="/contact" prefetch>
-            {home.primaryCta}
-          </Link>
-          <Link className="btn secondary" href="/products" prefetch>
-            {home.secondaryCta}
-          </Link>
-        </div>
       </section>
 
       <section className="band home-modules">

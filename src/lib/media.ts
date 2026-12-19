@@ -48,6 +48,30 @@ export const photos = {
     width: 1280,
     height: 720,
   },
+  digitalWorkshop: {
+    src: "/images/digital-workshop.jpg",
+    alt: "示例影像：数字化车间里的协作机器人和检测工位",
+    width: 1280,
+    height: 720,
+  },
+  bigData: {
+    src: "/images/factory-big-data.jpg",
+    alt: "示例影像：俯瞰产线的生产大数据监控室",
+    width: 1280,
+    height: 720,
+  },
+  iot: {
+    src: "/images/factory-iot.jpg",
+    alt: "示例影像：产线上的物联网传感器与手持终端",
+    width: 1280,
+    height: 720,
+  },
+  agv: {
+    src: "/images/smart-agv.jpg",
+    alt: "示例影像：车间通道里运送料箱的智能AGV",
+    width: 1280,
+    height: 720,
+  },
 } as const satisfies Record<string, PhotoRef>;
 
 const productPhotos: Record<string, PhotoRef> = {
