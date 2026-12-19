@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { FactoryScene } from "@/components/FactoryScene";
 import { getCatalog } from "@/lib/content";
 
 export default async function HomePage() {
   const catalog = await getCatalog();
-  const { home, products, solutions, cases, insights, site } = catalog;
+  const { home, products, solutions, cases, insights } = catalog;
   const featured = cases[0];
   const featuredNews = insights[0];
 
@@ -24,65 +25,64 @@ export default async function HomePage() {
               </Link>
             </div>
           </div>
-          <aside className="console" aria-label={home.stripLabel}>
-            <header>
-              <span>{site.shortName} 执行台</span>
-              <span>{home.stripLabel}</span>
-            </header>
-            <div className="flow" aria-hidden="true">
-              <span>计划</span>
-              <span>执行</span>
-              <span>质量</span>
-              <span>追溯</span>
-            </div>
-            <ol>
-              {home.stripRows.map((row) => (
-                <li key={row.code}>
-                  <span>{row.code}</span>
-                  <span>{row.station}</span>
-                  <span className="state">{row.state}</span>
-                </li>
-              ))}
-            </ol>
-          </aside>
+          <FactoryScene />
+        </div>
+      </section>
+
+      <section className="band work-band">
+        <div className="band-inner">
+          <div className="section-head">
+            <h2>现场工单示意</h2>
+            <p className="section-note">{home.stripLabel}</p>
+          </div>
+          <div className="work-table">
+            {home.stripRows.map((row) => (
+              <div key={row.code}>
+                <span>{row.code}</span>
+                <strong>{row.station}</strong>
+                <em>{row.state}</em>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="band alt">
         <div className="band-inner">
           <div className="section-head">
-            <div>
-              <p className="kicker">核心场景</p>
-              <h2>先看现场要管住的几件事</h2>
-            </div>
-            <Link href="/products">全部模块</Link>
+            <h2>核心业务场景</h2>
           </div>
           <div className="scene-tabs">
-            {products.map((item) => (
-              <Link href={`/products/${item.slug}`} key={item.slug}>
+            {products.map((item, index) => (
+              <Link className={index === 0 ? "is-active" : undefined} href={`/products/${item.slug}`} key={item.slug}>
                 {item.name}
               </Link>
             ))}
           </div>
-          <div className="module-grid">
-            {products.map((item) => (
-              <Link className="module-card" href={`/products/${item.slug}`} key={item.slug}>
-                <span className="code">{item.code}</span>
-                <h3>{item.name}</h3>
-                <p>{item.summary}</p>
-              </Link>
-            ))}
-          </div>
+          {products[0] ? (
+            <article className="scene-feature">
+              <div>
+                <h3>{products[0].name}</h3>
+                <p>{products[0].summary}</p>
+                <Link className="btn ghost" href={`/products/${products[0].slug}`}>
+                  进入模块
+                </Link>
+              </div>
+              <ul>
+                {products[0].capabilities.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ) : null}
         </div>
       </section>
 
       <section className="band">
         <div className="band-inner">
           <div className="section-head">
-            <div>
-              <p className="kicker">执行架构</p>
-              <h2>工单把计划、现场和复盘串在一起</h2>
-            </div>
+            <h2>业务架构</h2>
+            <p className="section-note">工单把计划、现场和复盘串在一起</p>
           </div>
           <div className="arch">
             <article>
@@ -108,11 +108,8 @@ export default async function HomePage() {
       <section className="band alt">
         <div className="band-inner">
           <div className="section-head">
-            <div>
-              <p className="kicker">行业方案</p>
-              <h2>按现场节拍选择进入方式</h2>
-            </div>
-            <Link href="/solutions">全部方案</Link>
+            <h2>行业方案</h2>
+            <p className="section-note">按现场节拍选择进入方式</p>
           </div>
           <div className="industry-grid">
             {solutions.map((item) => (
@@ -129,11 +126,8 @@ export default async function HomePage() {
       <section className="band">
         <div className="band-inner">
           <div className="section-head">
-            <div>
-              <p className="kicker">客户案例</p>
-              <h2>用现场问题说明交付</h2>
-            </div>
-            <Link href="/cases">全部案例</Link>
+            <h2>客户案例</h2>
+            <p className="section-note">用现场问题说明交付</p>
           </div>
           {featured ? (
             <article className="feature-case">
@@ -171,11 +165,8 @@ export default async function HomePage() {
       <section className="band alt">
         <div className="band-inner">
           <div className="section-head">
-            <div>
-              <p className="kicker">资讯</p>
-              <h2>实施前后反复出现的判断</h2>
-            </div>
-            <Link href="/insights">全部资讯</Link>
+            <h2>资讯</h2>
+            <p className="section-note">实施前后反复出现的判断</p>
           </div>
           <div className="news-grid">
             {featuredNews ? (
