@@ -5,6 +5,10 @@ export function SiteFooter({ site }: { site: SiteContent }) {
     <footer className="site-footer">
       <div className="footer-inner">
         <div>
+          <p className="footer-brand">
+            <img src="/brand/logo.svg" alt="" width={28} height={28} />
+            <span>{site.shortName}</span>
+          </p>
           <p className="footer-legal">{site.legalName}</p>
           <p>{site.tagline}</p>
           <p>{site.footerNote}</p>
