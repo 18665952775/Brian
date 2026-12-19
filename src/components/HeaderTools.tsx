@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import type { Locale } from "@/lib/locale";
+import { useEffect, useId, useRef, useState } from "react";
+import { locales, type Locale } from "@/lib/locales";
 
 export function HeaderTools({
   locale,
@@ -11,8 +11,6 @@ export function HeaderTools({
   searchPlaceholder,
   searchSubmit,
   langLabel,
-  langZh,
-  langEn,
   onSwitch,
 }: {
   locale: Locale;
@@ -21,14 +19,33 @@ export function HeaderTools({
   searchPlaceholder: string;
   searchSubmit: string;
   langLabel: string;
-  langZh: string;
-  langEn: string;
   onSwitch?: () => void;
 }) {
   const router = useRouter();
+  const menuId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
   const [pending, setPending] = useState(false);
+  const [open, setOpen] = useState(false);
+  const current = locales.find((item) => item.id === locale) ?? locales[0];
+
+  useEffect(() => {
+    if (!open) return;
+    function onPointer(event: MouseEvent) {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    }
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+    document.addEventListener("mousedown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   async function switchLocale(next: Locale) {
+    setOpen(false);
     if (next === locale || pending) return;
     setPending(true);
     try {
@@ -53,13 +70,36 @@ export function HeaderTools({
         <input id={searchId} name="q" type="search" placeholder={searchPlaceholder} />
         <button type="submit">{searchSubmit}</button>
       </form>
-      <div className="lang-switch" role="group" aria-label={langLabel}>
-        <button type="button" aria-pressed={locale === "zh"} onClick={() => switchLocale("zh")}>
-          {langZh}
+      <div className="lang-menu" ref={rootRef}>
+        <button
+          className="lang-menu-button"
+          type="button"
+          aria-label={langLabel}
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          aria-controls={menuId}
+          disabled={pending}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span>{current.label}</span>
+          <span aria-hidden="true">▾</span>
         </button>
-        <button type="button" aria-pressed={locale === "en"} onClick={() => switchLocale("en")}>
-          {langEn}
-        </button>
+        {open ? (
+          <ul className="lang-menu-list" id={menuId} role="listbox" aria-label={langLabel}>
+            {locales.map((item) => (
+              <li key={item.id} role="presentation">
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={item.id === locale}
+                  onClick={() => switchLocale(item.id)}
+                >
+                  {item.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
     </div>
   );

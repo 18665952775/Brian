@@ -22,8 +22,6 @@ export function SiteHeader({
     searchPlaceholder: string;
     searchSubmit: string;
     langLabel: string;
-    langZh: string;
-    langEn: string;
   };
 }) {
   const pathname = usePathname();
@@ -70,8 +68,6 @@ export function SiteHeader({
               searchPlaceholder={labels.searchPlaceholder}
               searchSubmit={labels.searchSubmit}
               langLabel={labels.langLabel}
-              langZh={labels.langZh}
-              langEn={labels.langEn}
               onSwitch={() => setOpen(false)}
             />
           </div>
@@ -84,8 +80,6 @@ export function SiteHeader({
             searchPlaceholder={labels.searchPlaceholder}
             searchSubmit={labels.searchSubmit}
             langLabel={labels.langLabel}
-            langZh={labels.langZh}
-            langEn={labels.langEn}
           />
         </div>
       </div>

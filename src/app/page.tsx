@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HeroCarousel } from "@/components/HeroCarousel";
 import { Photo } from "@/components/Photo";
 import { getPublicCatalog } from "@/lib/content";
 import { getUi } from "@/lib/i18n";
@@ -13,7 +14,13 @@ export default async function HomePage() {
   return (
     <main>
       <section className="home-hero">
-        <Photo photo={photos.factory} priority className="home-hero-photo" />
+        <HeroCarousel
+          slides={[photos.factory, photos.line, photos.machining, photos.desk]}
+          sampleLabel={copy.sampleImage}
+          prevLabel={copy.heroPrev}
+          nextLabel={copy.heroNext}
+          dotLabel={copy.heroSlide}
+        />
         <div className="home-hero-copy">
           <p className="kicker">{home.kicker}</p>
           <h1>{home.headline}</h1>
@@ -27,14 +34,15 @@ export default async function HomePage() {
             </Link>
           </div>
         </div>
-        <nav className="hero-entries" aria-label={copy.heroEntries}>
-          {products.map((item) => (
-            <Link href={`/products/${item.slug}`} key={item.slug}>
-              {item.name}
-            </Link>
-          ))}
-        </nav>
       </section>
+
+      <nav className="hero-entries" aria-label={copy.heroEntries}>
+        {products.map((item) => (
+          <Link href={`/products/${item.slug}`} key={item.slug}>
+            {item.name}
+          </Link>
+        ))}
+      </nav>
 
       <section className="band">
         <div className="band-inner">

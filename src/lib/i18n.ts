@@ -112,6 +112,9 @@ const ui = {
     capabilityTitle: "执行能力",
     capabilityNote: "用现场能力说明系统做什么，不填写未经核定的经营数字。",
     heroEntries: "产品入口",
+    heroPrev: "上一张",
+    heroNext: "下一张",
+    heroSlide: "首屏影像",
     industries: ["电子组装", "机加与模具", "离散装配", "装备制造", "批次型制造", "其他"],
   },
   en: {
@@ -219,6 +222,9 @@ const ui = {
     capabilityTitle: "Execution capability",
     capabilityNote: "These labels describe what the system does. Unconfirmed operating figures are not shown.",
     heroEntries: "Product entries",
+    heroPrev: "Previous image",
+    heroNext: "Next image",
+    heroSlide: "Hero image",
     industries: ["Electronics assembly", "Machining and tooling", "Discrete assembly", "Equipment manufacturing", "Batch manufacturing", "Other"],
   },
 } as const;
@@ -266,7 +272,7 @@ function localizeNode(current: unknown, zh: unknown, en: unknown): unknown {
 }
 
 export function localizeCatalog(catalog: Catalog, locale: Locale): Catalog {
-  if (locale === "zh") return catalog;
+  if (locale !== "en") return catalog;
   const translated = localizeNode(catalog, zhSeed, enSeed) as Catalog;
   translated.site.legalName = catalog.site.legalName;
   translated.about.headline = catalog.site.legalName;

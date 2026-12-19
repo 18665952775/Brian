@@ -4,7 +4,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getPublicCatalog } from "@/lib/content";
 import { getUi } from "@/lib/i18n";
-import { getLocale } from "@/lib/locale";
+import { getLocale, localeInfo } from "@/lib/locale";
 import "./globals.css";
 
 const sans = Noto_Sans_SC({
@@ -39,7 +39,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const catalog = await getPublicCatalog();
   const copy = getUi(locale);
   return (
-    <html lang={locale === "en" ? "en" : "zh-CN"}>
+    <html lang={localeInfo(locale).htmlLang}>
       <body className={`${sans.variable} ${mono.variable}`}>
         <a className="skip" href="#main">
           {copy.skip}
@@ -55,8 +55,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             searchPlaceholder: copy.searchPlaceholder,
             searchSubmit: copy.searchSubmit,
             langLabel: copy.langLabel,
-            langZh: copy.langZh,
-            langEn: copy.langEn,
           }}
         />
         <div id="main">{children}</div>

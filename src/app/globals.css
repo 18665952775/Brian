@@ -49,19 +49,22 @@ button, input, textarea, select { font: inherit; color: inherit; }
   position: sticky;
   top: 0;
   z-index: 30;
+  width: min(var(--content-max), calc(100% - (var(--page-pad) * 2)));
+  margin: 0 auto;
   background: #fff;
   box-shadow: 0 8px 28px rgba(52, 52, 52, 0.08);
 }
 
 .header-inner {
+  position: relative;
   width: 100%;
   margin: 0;
-  padding: 0 var(--page-pad);
+  padding: 0;
   min-height: var(--header-h);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 28px;
+  gap: 20px;
 }
 
 .brand { display: flex; align-items: center; gap: 10px; }
@@ -79,9 +82,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
   letter-spacing: 0.12em;
 }
 
-.nav { display: flex; align-items: center; justify-content: center; gap: clamp(28px, 3.4vw, 56px); }
+.nav { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 1.6vw, 28px); grid-column: 2; }
 .nav-tools { display: none; }
-.header-tools-desktop { display: block; }
+.header-tools-desktop { display: block; grid-column: 1; grid-row: 1; }
+.brand { grid-column: 3; grid-row: 1; justify-self: end; }
 .header-tools { display: flex; align-items: center; gap: 12px; }
 .header-search { display: flex; align-items: center; }
 .header-search input {
@@ -103,15 +107,45 @@ button, input, textarea, select { font: inherit; color: inherit; }
   color: var(--ink);
   font-size: 15px;
 }
-.lang-switch { display: flex; align-items: center; gap: 2px; }
-.lang-switch button {
-  border: 0;
-  background: transparent;
-  padding: 6px 8px;
-  color: var(--muted);
+.lang-menu { position: relative; }
+.lang-menu-button {
+  min-height: 36px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: #fff;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
   font-size: 15px;
 }
-.lang-switch button[aria-pressed="true"] { color: var(--accent); font-weight: 700; }
+.lang-menu-list {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 40;
+  min-width: 100%;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.lang-menu-list button {
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  padding: 8px 10px;
+  text-align: left;
+  color: var(--ink);
+  font-size: 15px;
+  white-space: nowrap;
+}
+.lang-menu-list button[aria-selected="true"] { color: var(--accent); font-weight: 700; }
 .sr-only {
   position: absolute;
   width: 1px;
@@ -189,6 +223,7 @@ h1::after {
   overflow: hidden;
   background: #e7eef3;
 }
+.hero-carousel { position: absolute; inset: 0; }
 .home-hero .home-hero-photo {
   position: absolute;
   inset: 0;
@@ -197,24 +232,59 @@ h1::after {
   height: 100%;
 }
 .home-hero-photo img { min-height: 620px; object-fit: cover; }
+.hero-shift {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-size: 28px;
+  line-height: 1;
+  transform: translateY(-50%);
+  box-shadow: var(--shadow);
+}
+.hero-prev { left: 18px; }
+.hero-next { right: 18px; }
+.hero-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+.hero-dots button {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0;
+}
+.hero-dots button.is-active { background: var(--accent); width: 22px; border-radius: 999px; }
+.home-hero .home-hero-photo figcaption { bottom: auto; top: 16px; right: 16px; }
 .home-hero-copy {
   position: relative;
   z-index: 1;
   width: min(640px, calc(100% - (var(--page-pad) * 2)));
-  margin: 72px var(--page-pad) 28px;
+  margin: 72px var(--page-pad) 36px;
   padding: 28px 28px 24px;
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.9);
 }
 .home-hero .lead { color: var(--ink-soft); }
 .hero-entries {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
   width: min(var(--content-max), calc(100% - (var(--page-pad) * 2)));
-  margin: 0 auto 28px;
+  margin: 28px auto 8px;
 }
 .hero-entries a {
   min-height: 42px;
@@ -222,10 +292,9 @@ h1::after {
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
-  background: rgba(255, 255, 255, 0.94);
+  background: #f3f3f3;
   color: var(--ink);
   font-size: 16px;
-  box-shadow: var(--shadow);
 }
 .hero-entries a:hover { color: var(--accent); }
 .scene-card-row,
@@ -855,7 +924,9 @@ h1::after {
   .brand-logo { width: 36px; height: 36px; }
   .brand-mark { font-size: 24px; }
   .brand-sub { font-size: 12px; }
-  .nav { display: none; }
+  .menu-btn { order: 1; }
+  .brand { order: 2; margin-left: auto; }
+  .nav { display: none; order: 3; }
   .header-tools-desktop { display: none; }
   .nav.open {
     display: flex;
@@ -865,7 +936,7 @@ h1::after {
     box-shadow: 0 12px 24px rgba(52, 52, 52, 0.08);
     flex-direction: column;
     align-items: stretch;
-    padding: 8px 20px 16px;
+    padding: 8px 0 16px;
     gap: 0;
   }
   .nav-tools { display: block; padding-top: 12px; }
@@ -878,8 +949,11 @@ h1::after {
 
 @media (max-width: 860px) {
   .scene-card-row, .case-card-row, .capability-band, .footer-inner { grid-template-columns: 1fr; }
-  .home-hero, .home-hero .home-hero-photo, .home-hero-photo img { min-height: 520px; }
-  .home-hero-copy { margin-top: 28px; width: calc(100% - 32px); }
+  .home-hero, .home-hero .home-hero-photo, .home-hero-photo img { min-height: 0; }
+  .home-hero-copy { margin-top: 96px; width: calc(100% - 32px); }
+  .hero-shift { top: 22px; transform: none; z-index: 3; }
+  .hero-dots { top: 36px; bottom: auto; z-index: 3; }
+  .home-hero .home-hero-photo figcaption { left: 16px; right: auto; top: 74px; }
   .search-form { flex-direction: column; }
   .search-form .btn { width: 100%; }
   .nav a[aria-current="page"]::after { display: none; }
