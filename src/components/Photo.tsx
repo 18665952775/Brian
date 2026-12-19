@@ -1,6 +1,8 @@
 import type { PhotoRef } from "@/lib/media";
+import { getUi } from "@/lib/i18n";
+import { getLocale } from "@/lib/locale";
 
-export function Photo({
+export async function Photo({
   photo,
   priority = false,
   className,
@@ -9,6 +11,7 @@ export function Photo({
   priority?: boolean;
   className?: string;
 }) {
+  const copy = getUi(await getLocale());
   return (
     <figure className={className ? `photo ${className}` : "photo"}>
       <img
@@ -19,7 +22,7 @@ export function Photo({
         loading={priority ? "eager" : "lazy"}
         decoding="async"
       />
-      <figcaption>示例影像</figcaption>
+      <figcaption>{copy.sampleImage}</figcaption>
     </figure>
   );
 }

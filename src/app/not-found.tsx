@@ -1,14 +1,17 @@
 import Link from "next/link";
+import { getUi } from "@/lib/i18n";
+import { getLocale } from "@/lib/locale";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const copy = getUi(await getLocale());
   return (
     <main className="shell">
       <p className="kicker">404</p>
-      <h1>没有这一页</h1>
-      <p className="lead">目录里没有对应的模块、方案、案例或文章。</p>
+      <h1>{copy.notFoundTitle}</h1>
+      <p className="lead">{copy.notFoundLead}</p>
       <p className="section">
         <Link className="btn" href="/">
-          返回首页
+          {copy.backHome}
         </Link>
       </p>
     </main>

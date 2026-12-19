@@ -1,42 +1,46 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
-import { getDocument } from "@/lib/content";
+import { getPublicCatalog } from "@/lib/content";
+import { getUi } from "@/lib/i18n";
+import { getLocale } from "@/lib/locale";
 import { solutionPhoto } from "@/lib/media";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const solutions = await getDocument("solutions");
+  const copy = getUi(await getLocale());
+  const { solutions } = await getPublicCatalog();
   const item = solutions.find((solution) => solution.slug === slug);
-  return { title: item?.name ?? "行业方案" };
+  return { title: item?.name ?? copy.solutions };
 }
 
 export default async function SolutionDetailPage({ params }: Props) {
   const { slug } = await params;
-  const solutions = await getDocument("solutions");
+  const copy = getUi(await getLocale());
+  const { solutions } = await getPublicCatalog();
   const item = solutions.find((solution) => solution.slug === slug);
   if (!item) notFound();
 
   return (
     <main>
       <PageHero
-        kicker={`${item.code} · 行业方案 · 示例`}
+        kicker={`${item.code} · ${copy.solutionKicker}`}
         title={item.name}
         lead={item.summary}
-        plateLabel="实施时先对齐"
+        plateLabel={copy.alignFirst}
         plate={null}
         image={solutionPhoto(item.slug)}
       />
       <div className="shell detail">
         <div className="panel prose">
-          <h2>方案说明</h2>
+          <h2>{copy.solutionBody}</h2>
           <p>{item.body}</p>
         </div>
         <aside className="side-stack">
           <div className="side-card">
-            <h2>常见现场问题</h2>
+            <h2>{copy.commonPains}</h2>
             <ul>
               {item.pains.map((line) => (
                 <li key={line}>{line}</li>
@@ -44,7 +48,7 @@ export default async function SolutionDetailPage({ params }: Props) {
             </ul>
           </div>
           <div className="side-card">
-            <h2>实施时先对齐</h2>
+            <h2>{copy.alignFirst}</h2>
             <ul>
               {item.approach.map((line) => (
                 <li key={line}>{line}</li>

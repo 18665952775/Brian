@@ -1,32 +1,36 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
-import { getDocument } from "@/lib/content";
+import { getPublicCatalog } from "@/lib/content";
+import { getUi } from "@/lib/i18n";
+import { getLocale } from "@/lib/locale";
 import { insightPhoto } from "@/lib/media";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const insights = await getDocument("insights");
+  const copy = getUi(await getLocale());
+  const { insights } = await getPublicCatalog();
   const item = insights.find((entry) => entry.slug === slug);
-  return { title: item?.title ?? "资讯" };
+  return { title: item?.title ?? copy.insights };
 }
 
 export default async function InsightDetailPage({ params }: Props) {
   const { slug } = await params;
-  const insights = await getDocument("insights");
+  const copy = getUi(await getLocale());
+  const { insights } = await getPublicCatalog();
   const item = insights.find((entry) => entry.slug === slug);
   if (!item) notFound();
 
   return (
     <main>
       <PageHero
-        kicker={`${item.category} · 示例稿件`}
+        kicker={`${item.category} · ${copy.sampleArticle}`}
         title={item.title}
         meta={item.date}
         lead={item.summary}
-        plateLabel="稿件信息"
+        plateLabel={copy.articleInfo}
         plate={null}
         image={insightPhoto(item.slug)}
       />

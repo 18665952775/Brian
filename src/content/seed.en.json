@@ -1,0 +1,292 @@
+{
+  "site": {
+    "legalName": "东莞市数源智造科技有限公司",
+    "shortName": "Shuyuan",
+    "productLine": "MES",
+    "tagline": "Keep work orders, materials, process steps, and shop-floor pace in one execution record.",
+    "sampleNotice": "Site copy, cases, insights, and contact details are sample data for later replacement. They do not represent signed customers or real operating information.",
+    "contactPhone": "0769-0000-0000 (sample phone)",
+    "contactEmail": "demo@shuyuanzhizao.example",
+    "contactAddress": "Sample address: Dongguan, Guangdong (not a real office address)",
+    "contactHours": "Weekdays 09:00–18:00 (sample)",
+    "footerNote": "Manufacturing execution system · sample site",
+    "nav": [
+      { "href": "/products", "label": "Products" },
+      { "href": "/solutions", "label": "Solutions" },
+      { "href": "/cases", "label": "Cases" },
+      { "href": "/insights", "label": "Insights" },
+      { "href": "/about", "label": "About" },
+      { "href": "/contact", "label": "Book a demo" }
+    ]
+  },
+  "home": {
+    "kicker": "Manufacturing execution system",
+    "headline": "The plan is released. The shop floor needs to see whether the next step is ready.",
+    "lead": "东莞市数源智造科技有限公司 provides MES implementation and product capability for discrete and batch manufacturing. Work orders, process steps, materials, quality, and equipment status stay on one execution chain, so teams work to the pace and managers review the same data.",
+    "primaryCta": "Book a shop-floor demo",
+    "secondaryCta": "View product modules",
+    "stripLabel": "Sample work orders · not a live line",
+    "stripRows": [
+      { "code": "WO-240918-014", "station": "SMT line 1", "state": "Kitted" },
+      { "code": "WO-240918-021", "station": "Assembly line 2", "state": "Waiting for parts" },
+      { "code": "WO-240918-033", "station": "Test station", "state": "In process" },
+      { "code": "WO-240918-041", "station": "Packing", "state": "Awaiting inspection" }
+    ],
+    "metrics": [
+      { "value": "01", "label": "Use the work order as the execution line, not a report written afterwards" },
+      { "value": "02", "label": "Trace lots, serial numbers, and operation records at shop-floor grain" },
+      { "value": "03", "label": "Align process and materials before connecting equipment and boards" }
+    ],
+    "principles": [
+      {
+        "code": "A",
+        "title": "The floor can do the work first",
+        "body": "The station screen keeps only the actions needed for the shift: start, report, call material, stop the line, and restart. Complex setup stays with process and planning roles."
+      },
+      {
+        "code": "B",
+        "title": "Data moves with the physical item",
+        "body": "Material lots, WIP location, and inspection results move with the work order, so records are not rebuilt after the fact."
+      },
+      {
+        "code": "C",
+        "title": "Exceptions stay visible",
+        "body": "Shortages, overtime, rejects, and equipment stops enter one exception list. The team lead works them by priority."
+      }
+    ],
+    "closingTitle": "Close the execution loop on one line first",
+    "closingBody": "The demo starts from a work order with a real process route: release, kit, report, inspect, and receive. Confirm the floor can use it, then extend to neighboring lines."
+  },
+  "productsIntro": {
+    "kicker": "Product modules",
+    "headline": "Split the work the way execution is actually done, then bring it back to the work order.",
+    "lead": "Modules can go live in stages. Each one reads and writes the same work-order and lot data, so teams do not reconcile systems a second time."
+  },
+  "solutionsIntro": {
+    "kicker": "Industry solutions",
+    "headline": "One execution core, configured for each industry's pace and trace rules.",
+    "lead": "These pages describe process constraints usually aligned before implementation. They are not a delivery promise for any one factory. The industry notes are sample content."
+  },
+  "casesIntro": {
+    "kicker": "Customer cases",
+    "headline": "Show the delivery method through shop-floor problems that can be checked.",
+    "lead": "The cases below are sample narratives. Factory names, places, and results are anonymized and marked as samples. They contain no real customer secrets."
+  },
+  "insightsIntro": {
+    "kicker": "Insights",
+    "headline": "Judgments that keep coming up on the shop floor, before and after go-live.",
+    "lead": "The articles below are sample pieces for site structure and layout. Replace them with formal content before publication."
+  },
+  "about": {
+    "kicker": "About",
+    "headline": "东莞市数源智造科技有限公司",
+    "lead": "The company provides MES software and implementation services for manufacturing sites. This page is sample material that explains the site structure. Founding date, headcount, and qualifications should follow formally approved text. Unconfirmed figures are not filled in here.",
+    "sections": [
+      {
+        "title": "What we do",
+        "body": "Put manufacturing execution on the work order: plan receipt, material kitting, operation reporting, quality decisions, equipment status, and shop-floor boards. Software is delivered by module, and implementation proceeds line by line."
+      },
+      {
+        "title": "How delivery works",
+        "body": "First check the process route, lot rules, and existing system interfaces, then close the loop on one line. Expand only after the team can finish a shift in the system. This is a sample flow and can be rewritten for a project."
+      },
+      {
+        "title": "What we do not do",
+        "body": "We do not turn MES into another after-the-fact reporting tool. We do not crowd the station screen with analysis charts unrelated to the shift. We do not promise full traceability before master data is checked."
+      }
+    ],
+    "facts": [
+      { "label": "Legal name", "value": "东莞市数源智造科技有限公司" },
+      { "label": "Business focus", "value": "MES products and implementation" },
+      { "label": "Who it serves", "value": "Discrete assembly, electronics, equipment, and batch plants (sample positioning)" },
+      { "label": "Contact", "value": "See the footer and the demo page. Current contact details are samples." }
+    ]
+  },
+  "contactPage": {
+    "kicker": "Book a demo",
+    "headline": "Bring the process for one line, and we will walk it through on a work order.",
+    "lead": "Leave the factory and line situation. The form writes to this site's database and is visible only to the site owner in content management. Contact details are samples.",
+    "formNote": "Submitting means you agree the information is used only to arrange the demo conversation. Do not enter real customer secrets."
+  },
+  "products": [
+    {
+      "slug": "planning",
+      "code": "M01",
+      "name": "Planning and scheduling",
+      "summary": "Receive orders and plans, create executable work orders, and set start order from line capacity.",
+      "body": "The planning module turns upstream orders into work orders the shop can run. Scheduling considers the line calendar, changeover time, and expected material arrival. The result is released to the floor as a work-order queue, not left in a planner's sheet.",
+      "capabilities": ["Split and merge work orders", "Line calendar and changeover", "Kitting check entry", "Plan-change history"],
+      "outcomes": ["The floor sees a queue that can start", "Changes trace back to the original plan"]
+    },
+    {
+      "slug": "execution",
+      "code": "M02",
+      "name": "Work-order execution",
+      "summary": "Stations start, report, pause, and finish along the process route. The record stays with the work order.",
+      "body": "The execution module is the screen teams use every day. Each operation has a clear entry condition and completion condition. An abnormal stop must record a reason, and a restart needs confirmation, so output is not lost in verbal handover.",
+      "capabilities": ["Start and report operations", "WIP quantity", "Stop reasons", "Locked process version"],
+      "outcomes": ["Output and operation progress share one source", "Shift handover has a record"]
+    },
+    {
+      "slug": "material",
+      "code": "M03",
+      "name": "Materials and WIP",
+      "summary": "Issue, return, and transfer by work order, and record lot destination and lineside stock.",
+      "body": "The material module tracks physical movement. Issues bind to the work order and lot. Lineside remainder can return or carry to the next work order. WIP location updates by operation, so a count can match the floor.",
+      "capabilities": ["Issue to the work order", "Lot binding", "Lineside store", "WIP transfer"],
+      "outcomes": ["Shortages appear before start", "Lot destination can be traced back"]
+    },
+    {
+      "slug": "quality",
+      "code": "M04",
+      "name": "Quality and traceability",
+      "summary": "Write inspection items, decisions, and reject handling into the operation, and look back by lot or serial number.",
+      "body": "Quality is not a single inspection sheet after completion. Key operations can require checks. Rejected units go to hold and block later operations. Trace grain follows the product: lot, serial number, or both.",
+      "capabilities": ["In-process inspection", "Reject hold", "Rework route", "Forward and backward trace"],
+      "outcomes": ["Defects stop at the current operation", "Complaints can return to the lot and operation"]
+    },
+    {
+      "slug": "equipment",
+      "code": "M05",
+      "name": "Equipment and andon",
+      "summary": "Record equipment status, downtime, and calls so the team responds on one board.",
+      "body": "The equipment module first makes status trustworthy: running, waiting for material, fault, or maintenance. Andon calls enter the team queue, and response time can be counted. With collection in place, status can update from equipment signals.",
+      "capabilities": ["Equipment status", "Downtime codes", "Andon calls", "Maintenance due alerts"],
+      "outcomes": ["Stop reasons can be grouped", "The response stays in the system"]
+    },
+    {
+      "slug": "integration",
+      "code": "M06",
+      "name": "Collection and integration",
+      "summary": "Connect barcodes, inspection equipment, and upstream systems to reduce manual transcription.",
+      "body": "The integration module sets a clear data boundary: which fields follow ERP or planning, and which follow shop-floor collection. A failed interface enters a retry queue instead of dropping data silently.",
+      "capabilities": ["Barcode collection", "Equipment interfaces", "Upstream document sync", "Failure retry queue"],
+      "outcomes": ["Key data is entered once", "Interface exceptions stay visible"]
+    },
+    {
+      "slug": "kanban",
+      "code": "M07",
+      "name": "Shop-floor boards",
+      "summary": "Show teams and the workshop the shift output, exceptions, and kit status, not a decorative visitor screen.",
+      "body": "Boards read execution data and trim it by role. The team sees its own orders and calls. The workshop sees exceptions across lines. Metrics use the same rules as reporting, so boards and reports do not disagree.",
+      "capabilities": ["Line progress", "Exception list", "Kit status", "Shift comparison"],
+      "outcomes": ["Shift problems are visible immediately", "Rules match the execution record"]
+    }
+  ],
+  "solutions": [
+    {
+      "slug": "electronics",
+      "code": "S01",
+      "name": "Electronics assembly",
+      "summary": "For SMT, insertion, assembly, and test, with emphasis on lots, stations, and test records.",
+      "body": "Electronics assembly runs quickly, and changeovers and material substitutes are frequent. The solution first locks station materials and program versions, then binds test results to the serial number or panel. Sample solution.",
+      "pains": ["Materials and programs no longer match after changeover", "Test failures are hard to trace to a lot", "Repair records drift away from the line"],
+      "approach": ["Work order locks program and material versions", "Key stations scan through", "Repair closes back to the original serial number"]
+    },
+    {
+      "slug": "machining",
+      "code": "S02",
+      "name": "Machining and tooling",
+      "summary": "For high-mix, low-volume operation flow, with emphasis on the process route and WIP location.",
+      "body": "Machining work orders are often split, subcontracted, and reworked. The solution makes operation transfer an explicit action. Subcontract issue and return stay on the same work order. Sample solution.",
+      "pains": ["WIP location depends on verbal checks", "Subcontract progress is opaque", "Inserted rework distorts the plan"],
+      "approach": ["Scan operation transfers", "Bind subcontract documents to the work order", "Count rework on its own route"]
+    },
+    {
+      "slug": "assembly",
+      "code": "S03",
+      "name": "Discrete assembly",
+      "summary": "For component and final assembly, with emphasis on kitting, mistake-proofing, and finished serials.",
+      "body": "Assembly stops usually come from missing or wrong parts. The solution kits before start, scans key parts to prevent mistakes, and rolls component lots up to the finished serial. Sample solution.",
+      "pains": ["Missing parts appear only after start", "Similar materials are fitted by mistake", "Finished units do not match component lots"],
+      "approach": ["Kit gate before start", "Scan key parts", "Serial genealogy"]
+    },
+    {
+      "slug": "equipment-build",
+      "code": "S04",
+      "name": "Equipment manufacturing",
+      "summary": "For project equipment, with emphasis on long work orders, changes, and assembly completeness.",
+      "body": "Equipment orders run long, and drawings and bills of material change. The solution keeps work-order versions. Changes affect operations not yet started. Completed operations keep the record from that time. Sample solution.",
+      "pains": ["The floor still works to the old drawing after a change", "Long-cycle WIP is hard to count", "Missing parts appear only at final assembly"],
+      "approach": ["Work-order versions and change notices", "Roll up WIP by component", "Completeness check before final assembly"]
+    },
+    {
+      "slug": "batch",
+      "code": "S05",
+      "name": "Batch manufacturing",
+      "summary": "For sites that charge and produce by lot, with emphasis on recipe, lot genealogy, and release.",
+      "body": "A batch site needs to answer which materials a lot used, which operations it passed, and whether it was released. The solution uses the lot as the main line. An unreleased lot cannot enter the next operation. Sample solution.",
+      "pains": ["Charge lots are written up afterwards", "Unreleased lots move to the next operation", "Output lots do not match raw materials"],
+      "approach": ["Bind charges to lots", "Release gate", "Lot genealogy lookup"]
+    }
+  ],
+  "cases": [
+    {
+      "slug": "sample-electronics-line",
+      "code": "C01",
+      "title": "Sample: station pass and test loop on an electronics assembly line in South China",
+      "industry": "Electronics assembly",
+      "location": "Sample location: South China",
+      "summary": "An assembly and test line once recorded station passes in sheets, and test failures had to be found by hand. Sample case, not a real customer.",
+      "challenge": "Work orders, material lots, and test results were kept in three places. After changeover, the wrong material was sometimes used, and complaint tracing stopped the line for a check.",
+      "work": "First lock material and program versions on the work order. Key stations switched to scan-through. Test results write to the same serial number. Repair records return to the original work order.",
+      "result": "Sample result: station pass and test can be checked under one serial number. Any improvement figure must be replaced with formal project data. Unverified percentages are not filled in here."
+    },
+    {
+      "slug": "sample-assembly-kitting",
+      "code": "C02",
+      "title": "Sample: start-of-job kitting in a discrete assembly workshop",
+      "industry": "Discrete assembly",
+      "location": "Sample location: East China",
+      "summary": "The assembly line often found missing parts only after start. Sample case, not a real customer.",
+      "challenge": "Plans were released by day, lineside stock was inaccurate, and shortages appeared only at final assembly, causing waits and temporary borrowing.",
+      "work": "Kit-check the work order before start, and send shortages to the exception list. Key parts are scanned onto the line, and a wrong part cannot complete the report.",
+      "result": "Sample result: shortages are visible before start. Quantified figures wait for formal project confirmation."
+    },
+    {
+      "slug": "sample-machining-wip",
+      "code": "C03",
+      "title": "Sample: WIP location in a machining workshop",
+      "industry": "Machining and tooling",
+      "location": "Sample location: South China",
+      "summary": "High mix and low volume, with progress between operations checked by asking the expediter. Sample case, not a real customer.",
+      "challenge": "After a work order was split, WIP location and quantity no longer matched. After subcontract issue, the shop still scheduled later operations from the original plan.",
+      "work": "Operation transfer switched to scanning. Subcontract issue and return write to the work order. Rework uses its own route and does not overwrite the original operation record.",
+      "result": "Sample result: the expediter can see the current operation and quantity by work order. Scope and duration follow the formal project."
+    }
+  ],
+  "insights": [
+    {
+      "slug": "mes-and-planning",
+      "date": "2026-03-12",
+      "category": "Implementation notes",
+      "title": "Where the boundary sits between MES and planning",
+      "summary": "Planning answers what to make and when. Execution answers how far the floor has gone right now. Sample article.",
+      "body": "When the boundary is unclear, both sides edit the same work order. A steadier split is this: orders, material master data, and plan dates follow the upstream system; start, report, lot consumption, and inspection results follow shop-floor execution. A change should record who changed it and on which side. Write that responsibility table before go-live, or the interface becomes a place where records overwrite each other."
+    },
+    {
+      "slug": "trace-granularity",
+      "date": "2026-04-02",
+      "category": "Method",
+      "title": "How to set trace grain",
+      "summary": "Not every material is worth a serial number. Sample article.",
+      "body": "Layer first by risk and regulatory need. Safety and regulated parts can go to serial number. Bulk auxiliary materials can stop at lot. Once the grain is set, collection points, labels, and rework rules have to follow. Changing from lot to serial later costs more than leaving one extra field at the start. Sample discussion; confirm by product during implementation."
+    },
+    {
+      "slug": "before-golive-data",
+      "date": "2026-05-18",
+      "category": "Go-live preparation",
+      "title": "Which shop-floor data to align before go-live",
+      "summary": "Process routes, material codes, stations, and permissions decide whether the system can be used, earlier than screen style. Sample article.",
+      "body": "Teams often avoid the system not because a button is hard to find, but because the process route does not match the actual work, or the warehouse and the shop use different material codes. Before go-live, walk one real work order from issue to report to inspection, and list the master data that does not match. If the walk fails, do not expand to the whole workshop."
+    },
+    {
+      "slug": "exception-board",
+      "date": "2026-06-09",
+      "category": "Shop-floor management",
+      "title": "Put exceptions on the board before output",
+      "summary": "What the shift most needs to handle is the work that has stopped. Sample article.",
+      "body": "Output figures explain the result, but they do not tell the team lead where to go in the next minute. The front of the board belongs to shortages, downtime, overtime, and rejects. Output sits beside them as a result, not the only focus. The rules must come from reporting, or the board becomes another set of numbers that someone has to maintain."
+    }
+  ]
+}

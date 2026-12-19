@@ -2,13 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
-import { getCatalog } from "@/lib/content";
+import { getPublicCatalog } from "@/lib/content";
+import { getUi } from "@/lib/i18n";
+import { getLocale } from "@/lib/locale";
 import { insightPhoto, photos } from "@/lib/media";
 
-export const metadata: Metadata = { title: "资讯" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: getUi(await getLocale()).insights };
+}
 
 export default async function InsightsPage() {
-  const { insightsIntro, insights } = await getCatalog();
+  const copy = getUi(await getLocale());
+  const { insightsIntro, insights } = await getPublicCatalog();
   const [featured, ...rest] = insights;
   return (
     <main>
@@ -16,7 +21,7 @@ export default async function InsightsPage() {
         kicker={insightsIntro.kicker}
         title={insightsIntro.headline}
         lead={insightsIntro.lead}
-        plateLabel="稿件目录 · 示例"
+        plateLabel={copy.articleIndex}
         plate={null}
         image={photos.desk}
       />
@@ -25,11 +30,13 @@ export default async function InsightsPage() {
           {featured ? (
             <Link className="news-card photo-card" href={`/insights/${featured.slug}`}>
               <Photo photo={insightPhoto(featured.slug)} />
-              <span className="code">{featured.date} · {featured.category}</span>
+              <span className="code">
+                {featured.date} · {featured.category}
+              </span>
               <h3>{featured.title}</h3>
               <p>{featured.summary}</p>
               <p className="news-excerpt">{featured.body}</p>
-              <span className="tile-go">阅读全文</span>
+              <span className="tile-go">{copy.readFull}</span>
             </Link>
           ) : null}
           <div className="news-side">

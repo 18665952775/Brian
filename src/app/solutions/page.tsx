@@ -2,20 +2,25 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
-import { getCatalog } from "@/lib/content";
+import { getPublicCatalog } from "@/lib/content";
+import { getUi } from "@/lib/i18n";
+import { getLocale } from "@/lib/locale";
 import { photos, solutionPhoto } from "@/lib/media";
 
-export const metadata: Metadata = { title: "行业方案" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: getUi(await getLocale()).solutions };
+}
 
 export default async function SolutionsPage() {
-  const { solutionsIntro, solutions } = await getCatalog();
+  const copy = getUi(await getLocale());
+  const { solutionsIntro, solutions } = await getPublicCatalog();
   return (
     <main>
       <PageHero
         kicker={solutionsIntro.kicker}
         title={solutionsIntro.headline}
         lead={solutionsIntro.lead}
-        plateLabel="行业入口 · 示意"
+        plateLabel={copy.industryEntry}
         plate={null}
         image={photos.machining}
       />
@@ -27,7 +32,7 @@ export default async function SolutionsPage() {
               <span className="code">{item.code}</span>
               <h3>{item.name}</h3>
               <p>{item.summary}</p>
-              <span className="tile-go">查看方案</span>
+              <span className="tile-go">{copy.viewSolution}</span>
             </Link>
           ))}
         </div>

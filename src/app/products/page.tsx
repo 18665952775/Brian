@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Photo } from "@/components/Photo";
-import { getCatalog } from "@/lib/content";
+import { getPublicCatalog } from "@/lib/content";
+import { getUi } from "@/lib/i18n";
+import { getLocale } from "@/lib/locale";
 import { photos, productPhoto } from "@/lib/media";
 
-export const metadata: Metadata = { title: "产品模块" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: getUi(await getLocale()).products };
+}
 
 export default async function ProductsPage() {
-  const { productsIntro, products } = await getCatalog();
+  const copy = getUi(await getLocale());
+  const { productsIntro, products } = await getPublicCatalog();
 
   return (
     <main>
@@ -25,8 +30,8 @@ export default async function ProductsPage() {
       <section className="band">
         <div className="band-inner">
           <div className="section-head">
-            <h2>产品模块</h2>
-            <p className="section-note">按现场分工展开，再回到同一张工单</p>
+            <h2>{copy.products}</h2>
+            <p className="section-note">{copy.productsNote}</p>
           </div>
           <div className="scene-tabs">
             {products.map((item) => (
@@ -48,7 +53,7 @@ export default async function ProductsPage() {
                     ))}
                   </ul>
                   <Link className="btn ghost" href={`/products/${item.slug}`}>
-                    进入模块
+                    {copy.enterModule}
                   </Link>
                 </div>
                 <Photo photo={productPhoto(item.slug)} />

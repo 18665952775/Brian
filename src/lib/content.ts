@@ -17,6 +17,13 @@ export async function getCatalog(): Promise<Catalog> {
   return catalog;
 }
 
+export async function getPublicCatalog(): Promise<Catalog> {
+  const { getLocale } = await import("@/lib/locale");
+  const { localizeCatalog } = await import("@/lib/i18n");
+  const locale = await getLocale();
+  return localizeCatalog(await getCatalog(), locale);
+}
+
 export async function getDocument<K extends DocumentKey>(key: K): Promise<Catalog[K]> {
   const rows = await sql<{ value: Catalog[K] }>("select value from site_documents where key = $1", [key]);
   return rows[0]?.value ?? fallback[key];

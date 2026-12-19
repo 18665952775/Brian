@@ -1,8 +1,11 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import type { UiCopy } from "@/lib/i18n";
 
-export function DemoForm({ note }: { note: string }) {
+const industryValues = ["电子组装", "机加与模具", "离散装配", "装备制造", "批次型制造", "其他"];
+
+export function DemoForm({ note, copy }: { note: string; copy: UiCopy }) {
   const [status, setStatus] = useState("");
   const [pending, setPending] = useState(false);
 
@@ -28,13 +31,13 @@ export function DemoForm({ note }: { note: string }) {
       });
       const payload = (await response.json()) as { error?: string };
       if (!response.ok) {
-        setStatus(payload.error ?? "提交未成功，请稍后重试。");
+        setStatus(payload.error ?? copy.formFail);
         return;
       }
       form.reset();
-      setStatus("已收到预约。站点负责人可在内容管理中查看。");
+      setStatus(copy.formOk);
     } catch {
-      setStatus("网络异常，请稍后重试。");
+      setStatus(copy.formNetwork);
     } finally {
       setPending(false);
     }
@@ -43,44 +46,43 @@ export function DemoForm({ note }: { note: string }) {
   return (
     <form className="form" onSubmit={onSubmit}>
       <label className="hp">
-        网站
+        {copy.formWebsite}
         <input name="website" tabIndex={-1} autoComplete="off" />
       </label>
       <label>
-        工厂或公司
+        {copy.formCompany}
         <input name="company" required maxLength={120} />
       </label>
       <label>
-        联系人称呼
+        {copy.formContact}
         <input name="contactName" required maxLength={40} />
       </label>
       <label>
-        电话
+        {copy.formPhone}
         <input name="phone" required maxLength={40} />
       </label>
       <label>
-        邮箱
+        {copy.formEmail}
         <input name="email" type="email" maxLength={120} />
       </label>
       <label>
-        行业
+        {copy.formIndustry}
         <select name="industry" defaultValue="">
-          <option value="">请选择</option>
-          <option value="电子组装">电子组装</option>
-          <option value="机加与模具">机加与模具</option>
-          <option value="离散装配">离散装配</option>
-          <option value="装备制造">装备制造</option>
-          <option value="批次型制造">批次型制造</option>
-          <option value="其他">其他</option>
+          <option value="">{copy.formChoose}</option>
+          {industryValues.map((value, index) => (
+            <option value={value} key={value}>
+              {copy.industries[index]}
+            </option>
+          ))}
         </select>
       </label>
       <label>
-        产线与希望演示的内容
+        {copy.formMessage}
         <textarea name="message" maxLength={2000} />
       </label>
       <p className="form-note">{note}</p>
       <button className="btn" type="submit" disabled={pending}>
-        {pending ? "提交中…" : "提交预约"}
+        {pending ? copy.formPending : copy.formSubmit}
       </button>
       <p className="status" role="status">
         {status}

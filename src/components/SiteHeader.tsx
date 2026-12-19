@@ -3,9 +3,29 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { HeaderTools } from "@/components/HeaderTools";
 import type { SiteContent } from "@/content/types";
+import type { Locale } from "@/lib/locale";
 
-export function SiteHeader({ site }: { site: SiteContent }) {
+export function SiteHeader({
+  site,
+  locale,
+  labels,
+}: {
+  site: SiteContent;
+  locale: Locale;
+  labels: {
+    menuOpen: string;
+    menuClose: string;
+    navLabel: string;
+    search: string;
+    searchPlaceholder: string;
+    searchSubmit: string;
+    langLabel: string;
+    langZh: string;
+    langEn: string;
+  };
+}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -24,9 +44,9 @@ export function SiteHeader({ site }: { site: SiteContent }) {
           aria-controls="site-nav"
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? "关闭" : "目录"}
+          {open ? labels.menuClose : labels.menuOpen}
         </button>
-        <nav id="site-nav" className={open ? "nav open" : "nav"} aria-label="主导航">
+        <nav id="site-nav" className={open ? "nav open" : "nav"} aria-label={labels.navLabel}>
           {site.nav.map((item) => {
             const current = pathname === item.href || pathname.startsWith(`${item.href}/`);
             const cta = item.href === "/contact";
@@ -42,7 +62,32 @@ export function SiteHeader({ site }: { site: SiteContent }) {
               </Link>
             );
           })}
+          <div className="nav-tools">
+            <HeaderTools
+              locale={locale}
+              searchId="site-search-menu"
+              searchLabel={labels.search}
+              searchPlaceholder={labels.searchPlaceholder}
+              searchSubmit={labels.searchSubmit}
+              langLabel={labels.langLabel}
+              langZh={labels.langZh}
+              langEn={labels.langEn}
+              onSwitch={() => setOpen(false)}
+            />
+          </div>
         </nav>
+        <div className="header-tools-desktop">
+          <HeaderTools
+            locale={locale}
+            searchId="site-search"
+            searchLabel={labels.search}
+            searchPlaceholder={labels.searchPlaceholder}
+            searchSubmit={labels.searchSubmit}
+            langLabel={labels.langLabel}
+            langZh={labels.langZh}
+            langEn={labels.langEn}
+          />
+        </div>
       </div>
     </header>
   );

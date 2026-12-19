@@ -1,23 +1,26 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
-import { getCatalog } from "@/lib/content";
+import { getPublicCatalog } from "@/lib/content";
+import { getUi } from "@/lib/i18n";
+import { getLocale } from "@/lib/locale";
 import { photos } from "@/lib/media";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const about = await getCatalog();
-  return { title: "关于", description: about.site.legalName };
+  const catalog = await getPublicCatalog();
+  return { title: getUi(await getLocale()).aboutTitle, description: catalog.site.legalName };
 }
 
 export default async function AboutPage() {
-  const { about, site } = await getCatalog();
+  const copy = getUi(await getLocale());
+  const { about, site } = await getPublicCatalog();
   return (
     <main>
       <PageHero
         kicker={about.kicker}
         title={about.headline}
         lead={about.lead}
-        plateLabel="主体信息 · 示例站点"
+        plateLabel={copy.aboutPlate}
         plate={null}
         image={photos.factory}
       />
@@ -25,10 +28,10 @@ export default async function AboutPage() {
         <Photo photo={photos.desk} className="about-photo" />
         <table className="facts">
           <tbody>
-            {about.facts.map((fact) => (
+            {about.facts.map((fact, index) => (
               <tr key={fact.label}>
                 <th>{fact.label}</th>
-                <td>{fact.label === "法定名称" ? site.legalName : fact.value}</td>
+                <td>{index === 0 ? site.legalName : fact.value}</td>
               </tr>
             ))}
           </tbody>
