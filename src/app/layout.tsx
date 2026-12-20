@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Noto_Sans_SC } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getPublicCatalog } from "@/lib/content";
@@ -7,16 +7,18 @@ import { getUi } from "@/lib/i18n";
 import { getLocale, localeInfo } from "@/lib/locale";
 import "./globals.css";
 
-const sans = Noto_Sans_SC({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+const sans = localFont({
+  src: "../fonts/noto-sans-sc-latin.woff2",
+  weight: "400 700",
   variable: "--font-sans",
   display: "swap",
 });
 
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const mono = localFont({
+  src: [
+    { path: "../fonts/ibm-plex-mono-latin-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/ibm-plex-mono-latin-500.woff2", weight: "500", style: "normal" },
+  ],
   variable: "--font-mono",
   display: "swap",
 });
