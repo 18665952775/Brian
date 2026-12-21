@@ -27,12 +27,19 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const catalog = await getPublicCatalog();
+  const locale = await getLocale();
   return {
+    metadataBase: new URL((await import("@/lib/site-url")).siteUrl()),
     title: {
       default: catalog.site.legalName,
       template: `%s · ${catalog.site.legalName}`,
     },
     description: catalog.site.tagline,
+    openGraph: {
+      siteName: catalog.site.legalName,
+      locale: locale === "en" ? "en_US" : "zh_CN",
+      type: "website",
+    },
   };
 }
 
@@ -43,6 +50,20 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang={localeInfo(locale).htmlLang}>
       <body className={`${sans.variable} ${mono.variable}`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: catalog.site.legalName,
+              url: (await import("@/lib/site-url")).siteUrl(),
+              telephone: catalog.site.contactPhone,
+              email: catalog.site.contactEmail,
+              address: catalog.site.contactAddress,
+            }),
+          }}
+        />
         <a className="skip" href="#main">
           {copy.skip}
         </a>

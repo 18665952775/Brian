@@ -1,77 +1,35 @@
 export type PhotoRef = {
   src: string;
+  fallback?: string;
+  srcSet?: string;
   alt: string;
   width: number;
   height: number;
 };
 
+function shot(file: string, alt: string, width: number, height: number): PhotoRef {
+  return {
+    src: `/images/${file}.webp`,
+    fallback: `/images/${file}.jpg`,
+    srcSet: `/images/${file}-640.webp 640w, /images/${file}.webp ${width}w`,
+    alt,
+    width,
+    height,
+  };
+}
+
 export const photos = {
-  factory: {
-    src: "/images/factory-hall.jpg",
-    alt: "示例影像：明亮的装配车间",
-    width: 1280,
-    height: 720,
-  },
-  line: {
-    src: "/images/production-line.jpg",
-    alt: "示例影像：电路板在产线上装配",
-    width: 1280,
-    height: 720,
-  },
-  pda: {
-    src: "/images/pda-scan.jpg",
-    alt: "示例影像：用手持终端扫描工位物料",
-    width: 1152,
-    height: 864,
-  },
-  quality: {
-    src: "/images/quality-inspection.jpg",
-    alt: "示例影像：在检验台查看电路板",
-    width: 1152,
-    height: 864,
-  },
-  desk: {
-    src: "/images/control-desk.jpg",
-    alt: "示例影像：车间控制台与产线看板",
-    width: 1280,
-    height: 720,
-  },
-  kitting: {
-    src: "/images/material-kitting.jpg",
-    alt: "示例影像：线边物料齐套与料架",
-    width: 1280,
-    height: 720,
-  },
-  machining: {
-    src: "/images/machining-shop.jpg",
-    alt: "示例影像：机加车间的设备与在制件",
-    width: 1280,
-    height: 720,
-  },
-  digitalWorkshop: {
-    src: "/images/digital-workshop.jpg",
-    alt: "示例影像：数字化车间里的协作机器人和检测工位",
-    width: 1280,
-    height: 720,
-  },
-  bigData: {
-    src: "/images/factory-big-data.jpg",
-    alt: "示例影像：俯瞰产线的生产大数据监控室",
-    width: 1280,
-    height: 720,
-  },
-  iot: {
-    src: "/images/factory-iot.jpg",
-    alt: "示例影像：产线上的物联网传感器与手持终端",
-    width: 1280,
-    height: 720,
-  },
-  agv: {
-    src: "/images/smart-agv.jpg",
-    alt: "示例影像：车间通道里运送料箱的智能AGV",
-    width: 1280,
-    height: 720,
-  },
+  factory: shot("factory-hall", "示例影像：明亮的装配车间", 1280, 720),
+  line: shot("production-line", "示例影像：电路板在产线上装配", 1280, 720),
+  pda: shot("pda-scan", "示例影像：用手持终端扫描工位物料", 1152, 864),
+  quality: shot("quality-inspection", "示例影像：在检验台查看电路板", 1152, 864),
+  desk: shot("control-desk", "示例影像：车间控制台与产线看板", 1280, 720),
+  kitting: shot("material-kitting", "示例影像：线边物料齐套与料架", 1280, 720),
+  machining: shot("machining-shop", "示例影像：机加车间的设备与在制件", 1280, 720),
+  digitalWorkshop: shot("digital-workshop", "示例影像：数字化车间里的协作机器人和检测工位", 1280, 720),
+  bigData: shot("factory-big-data", "示例影像：俯瞰产线的生产大数据监控室", 1280, 720),
+  iot: shot("factory-iot", "示例影像：产线上的物联网传感器与手持终端", 1280, 720),
+  agv: shot("smart-agv", "示例影像：车间通道里运送料箱的智能AGV", 1280, 720),
 } as const satisfies Record<string, PhotoRef>;
 
 const productPhotos: Record<string, PhotoRef> = {
@@ -140,4 +98,8 @@ export function casePhoto(slug: string) {
 
 export function insightPhoto(slug: string) {
   return photoFor(insightPhotos, slug, photos.desk);
+}
+
+export function homeModuleSlot(slug: string) {
+  return `home.${slug}`;
 }
