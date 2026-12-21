@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LocaleLink } from "@/components/LocaleLink";
 import { getUi } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 
@@ -10,9 +10,9 @@ export default async function NotFound() {
       <h1>{copy.notFoundTitle}</h1>
       <p className="lead">{copy.notFoundLead}</p>
       <p className="section">
-        <Link className="btn" href="/">
+        <LocaleLink className="btn" href="/">
           {copy.backHome}
-        </Link>
+        </LocaleLink>
       </p>
     </main>
   );

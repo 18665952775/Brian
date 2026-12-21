@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LocaleLink } from "@/components/LocaleLink";
 import type { Catalog, SiteContent } from "@/content/types";
 import type { UiCopy } from "@/lib/i18n";
 import type { Locale } from "@/lib/locale";
@@ -29,7 +29,7 @@ export function SiteFooter({
           <p className="footer-heading">{copy.footerProducts}</p>
           {catalog.products.map((item) => (
             <p key={item.slug}>
-              <Link href={`/products/${item.slug}`}>{item.name}</Link>
+              <LocaleLink href={`/products/${item.slug}`}>{item.name}</LocaleLink>
             </p>
           ))}
         </div>
@@ -37,21 +37,21 @@ export function SiteFooter({
           <p className="footer-heading">{copy.footerSolutions}</p>
           {catalog.solutions.map((item) => (
             <p key={item.slug}>
-              <Link href={`/solutions/${item.slug}`}>{item.name}</Link>
+              <LocaleLink href={`/solutions/${item.slug}`}>{item.name}</LocaleLink>
             </p>
           ))}
           <p className="footer-heading">{copy.footerSite}</p>
           <p>
-            <Link href="/cases">{copy.cases}</Link>
+            <LocaleLink href="/cases">{copy.cases}</LocaleLink>
           </p>
           <p>
-            <Link href="/insights">{copy.insights}</Link>
+            <LocaleLink href="/insights">{copy.insights}</LocaleLink>
           </p>
           <p>
-            <Link href="/about">{copy.aboutTitle}</Link>
+            <LocaleLink href="/about">{copy.aboutTitle}</LocaleLink>
           </p>
           <p>
-            <Link href="/contact">{copy.bookDemo}</Link>
+            <LocaleLink href="/contact">{copy.bookDemo}</LocaleLink>
           </p>
         </div>
         <div>
@@ -61,7 +61,7 @@ export function SiteFooter({
           <p>{site.contactAddress}</p>
           <p>{site.contactHours}</p>
           <p>
-            <Link href="/studio">{copy.studio}</Link>
+            <LocaleLink href="/studio">{copy.studio}</LocaleLink>
           </p>
         </div>
       </div>

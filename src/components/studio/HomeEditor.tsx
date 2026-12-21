@@ -3,10 +3,11 @@
 import type { HomeContent } from "@/content/types";
 import { SaveForm } from "@/components/studio/SaveForm";
 
-export function HomeEditor({ home }: { home: HomeContent }) {
+export function HomeEditor({ home, locale = "zh" }: { home: HomeContent; locale?: "zh" | "en" }) {
   return (
     <SaveForm
       documentKey="home"
+      locale={locale}
       buildValue={(data) => ({
         ...home,
         kicker: String(data.get("kicker") ?? "").trim(),

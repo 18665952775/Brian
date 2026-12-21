@@ -5,6 +5,8 @@ import { getPublicCatalog } from "@/lib/content";
 import { getUi } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { insightPhoto } from "@/lib/media";
+import { photoForSlot } from "@/lib/media-store";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -13,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const copy = getUi(await getLocale());
   const { insights } = await getPublicCatalog();
   const item = insights.find((entry) => entry.slug === slug);
-  return { title: item?.title ?? copy.insights };
+  return pageMetadata({ title: item?.title ?? copy.insights, description: item?.summary ?? copy.insights, path: `/insights/${slug}` });
 }
 
 export default async function InsightDetailPage({ params }: Props) {
@@ -32,7 +34,7 @@ export default async function InsightDetailPage({ params }: Props) {
         lead={item.summary}
         plateLabel={copy.articleInfo}
         plate={null}
-        image={insightPhoto(item.slug)}
+        image={await photoForSlot(`insight.${item.slug}`, insightPhoto(item.slug))}
       />
       <div className="shell">
         <div className="panel prose">

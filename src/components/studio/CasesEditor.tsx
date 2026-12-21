@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { CaseStudy } from "@/content/types";
 import { SaveForm } from "@/components/studio/SaveForm";
 
-export function CasesEditor({ cases }: { cases: CaseStudy[] }) {
+export function CasesEditor({ cases, locale = "zh" }: { cases: CaseStudy[]; locale?: "zh" | "en" }) {
   const [items, setItems] = useState(cases);
   const [index, setIndex] = useState(0);
   const current = items[index];
@@ -15,7 +15,45 @@ export function CasesEditor({ cases }: { cases: CaseStudy[] }) {
   }
 
   return (
-    <SaveForm documentKey="cases" buildValue={() => items}>
+    <SaveForm documentKey="cases" locale={locale} buildValue={() => items}>
+      <p>
+        <button
+          type="button"
+          onClick={() => {
+            setItems((list) => [
+              ...list,
+              {
+                slug: `case-${Date.now()}`,
+                code: "NEW",
+                title: "新案例",
+                industry: "行业",
+                location: "地点",
+                summary: "请填写摘要",
+                challenge: "请填写问题",
+                work: "请填写交付",
+                result: "请填写结果",
+              },
+            ]);
+            setIndex(items.length);
+          }}
+        >
+          新增案例
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            if (items.length < 2) return;
+            setItems((list) => list.filter((_, itemIndex) => itemIndex !== index));
+            setIndex(0);
+          }}
+        >
+          删除当前案例
+        </button>
+      </p>
+      <label>
+        路径标识
+        <input value={current.slug} onChange={(event) => patch({ slug: event.target.value })} />
+      </label>
       <label>
         选择案例
         <select value={index} onChange={(event) => setIndex(Number(event.target.value))}>

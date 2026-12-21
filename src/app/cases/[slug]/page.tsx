@@ -5,6 +5,8 @@ import { getPublicCatalog } from "@/lib/content";
 import { getUi } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { casePhoto } from "@/lib/media";
+import { photoForSlot } from "@/lib/media-store";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -13,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const copy = getUi(await getLocale());
   const { cases } = await getPublicCatalog();
   const item = cases.find((entry) => entry.slug === slug);
-  return { title: item?.title ?? copy.cases };
+  return pageMetadata({ title: item?.title ?? copy.cases, description: item?.summary ?? copy.cases, path: `/cases/${slug}` });
 }
 
 export default async function CaseDetailPage({ params }: Props) {
@@ -32,7 +34,7 @@ export default async function CaseDetailPage({ params }: Props) {
         lead={item.summary}
         plateLabel={copy.caseInfo}
         plate={null}
-        image={casePhoto(item.slug)}
+        image={await photoForSlot(`case.${item.slug}`, casePhoto(item.slug))}
       />
       <div className="shell detail">
         <div className="panel prose">

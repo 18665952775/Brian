@@ -4,10 +4,13 @@ import { PageHero } from "@/components/PageHero";
 import { getPublicCatalog } from "@/lib/content";
 import { getUi } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
-import { photos } from "@/lib/media";
+import { photoForSlot } from "@/lib/media-store";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: getUi(await getLocale()).bookDemo };
+  const copy = getUi(await getLocale());
+  const { contactPage } = await getPublicCatalog();
+  return pageMetadata({ title: copy.bookDemo, description: contactPage.lead, path: "/contact" });
 }
 
 export default async function ContactPage() {
@@ -22,11 +25,15 @@ export default async function ContactPage() {
         lead={contactPage.lead}
         plateLabel={copy.contactSample}
         plate={null}
-        image={photos.desk}
+        image={await photoForSlot("page.contact")}
       />
       <div className="shell detail">
         <div className="form-panel">
           <DemoForm note={contactPage.formNote} copy={copy} />
+          <h2>{copy.contactMessage}</h2>
+          <DemoForm note={contactPage.formNote} copy={copy} kind="message" />
+          <h2>{copy.contactDownload}</h2>
+          <DemoForm note={contactPage.formNote} copy={copy} kind="download" />
         </div>
         <aside className="side-card">
           <h2>{site.legalName}</h2>

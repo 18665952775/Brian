@@ -11,6 +11,9 @@ const links = [
   { href: "/studio/about", label: "关于" },
   { href: "/studio/contact", label: "演示页" },
   { href: "/studio/inquiries", label: "预约记录" },
+  { href: "/studio/media", label: "图片" },
+  { href: "/studio/backup", label: "备份" },
+  { href: "/studio/ops", label: "运行记录" },
 ];
 
 export function StudioNav() {

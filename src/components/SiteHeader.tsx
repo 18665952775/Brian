@@ -6,6 +6,7 @@ import { useState } from "react";
 import { HeaderTools } from "@/components/HeaderTools";
 import type { SiteContent } from "@/content/types";
 import type { Locale } from "@/lib/locale";
+import { barePath, localeHref } from "@/lib/paths";
 
 export type NavChild = { href: string; label: string };
 
@@ -27,7 +28,7 @@ export function SiteHeader({
     submenu: string;
   };
 }) {
-  const pathname = usePathname();
+  const pathname = barePath(usePathname());
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
 
@@ -39,7 +40,7 @@ export function SiteHeader({
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link className="brand" href="/" prefetch onClick={closeMenu}>
+        <Link className="brand" href={localeHref(locale, "/")} prefetch onClick={closeMenu}>
           <img className="brand-logo" src="/brand/logo.svg" alt="" width={44} height={44} />
           <span className="brand-mark">{site.shortName}</span>
           <span className="brand-sub">{site.productLine}</span>
@@ -76,7 +77,7 @@ export function SiteHeader({
               >
                 <div className="nav-item-row">
                   <Link
-                    href={item.href}
+                    href={localeHref(locale, item.href)}
                     prefetch
                     aria-current={current ? "page" : undefined}
                     className={cta ? "nav-cta" : undefined}
@@ -105,7 +106,7 @@ export function SiteHeader({
                     {children.map((child) => (
                       <Link
                         key={child.href}
-                        href={child.href}
+                        href={localeHref(locale, child.href)}
                         prefetch
                         aria-current={pathname === child.href ? "page" : undefined}
                         onClick={closeMenu}

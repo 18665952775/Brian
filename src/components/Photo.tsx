@@ -14,14 +14,17 @@ export async function Photo({
   const copy = getUi(await getLocale());
   return (
     <figure className={className ? `photo ${className}` : "photo"}>
-      <img
-        src={photo.src}
-        alt={photo.alt}
-        width={photo.width}
-        height={photo.height}
-        loading={priority ? "eager" : "lazy"}
-        decoding="async"
-      />
+      <picture>
+        {photo.srcSet ? <source type="image/webp" srcSet={photo.srcSet} sizes="(max-width: 860px) 100vw, 640px" /> : null}
+        <img
+          src={photo.fallback ?? photo.src}
+          alt={photo.alt}
+          width={photo.width}
+          height={photo.height}
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+        />
+      </picture>
       <figcaption>{copy.sampleImage}</figcaption>
     </figure>
   );
