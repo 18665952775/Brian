@@ -397,32 +397,8 @@ h1::after {
 .hero-dots button.is-active { width: 36px; }
 .hero-dots button.is-active::before { width: 22px; border-radius: 999px; background: var(--accent); }
 .home-hero .home-hero-photo figcaption { bottom: auto; top: 16px; right: 16px; }
-.home-modules { padding-top: 56px; padding-bottom: 12px; }
-.home-modules .hero-entries {
-  width: 100%;
-  margin: 8px 0 0;
-}
-.hero-entries {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  width: min(var(--content-max), calc(100% - (var(--page-pad) * 2)));
-  margin: 28px auto 8px;
-}
-.hero-entries a {
-  min-height: 42px;
-  padding: 0 16px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  background: #f3f3f3;
-  color: var(--ink);
-  font-size: 16px;
-}
-.hero-entries a:hover { color: var(--accent); }
 .module-switch {
-  padding: 28px 0 12px;
+  padding: 56px 0 12px;
   scroll-margin-top: calc(var(--header-h) + 12px);
 }
 .module-switch-inner {
