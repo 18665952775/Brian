@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { PhotoRef } from "@/lib/media";
+import { localeHref } from "@/lib/paths";
+import type { Locale } from "@/lib/locales";
 
 export type ModuleSwitchItem = {
   slug: string;
@@ -17,12 +19,14 @@ export function ModuleSwitch({
   tabLabel,
   entryLabel,
   sampleLabel,
+  locale,
   items,
 }: {
   title: string;
   tabLabel: string;
   entryLabel: string;
   sampleLabel: string;
+  locale: Locale;
   items: ModuleSwitchItem[];
 }) {
   const [active, setActive] = useState(0);
@@ -72,7 +76,7 @@ export function ModuleSwitch({
             <p>{current.summary}</p>
             <nav className="module-switch-links" aria-label={entryLabel}>
               {current.capabilities.map((capability) => (
-                <Link key={capability} href={`/products/${current.slug}`} prefetch>
+                <Link key={capability} href={localeHref(locale, `/products/${current.slug}`)} prefetch>
                   {capability}
                 </Link>
               ))}
@@ -80,7 +84,9 @@ export function ModuleSwitch({
           </div>
           <figure className="photo module-switch-photo">
             <img
-              src={current.photo.src}
+              src={current.photo.fallback ?? current.photo.src}
+              srcSet={current.photo.srcSet}
+              sizes="(max-width: 860px) 100vw, 640px"
               alt={current.photo.alt}
               width={current.photo.width}
               height={current.photo.height}

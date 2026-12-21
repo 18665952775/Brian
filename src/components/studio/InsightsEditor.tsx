@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { Insight } from "@/content/types";
 import { SaveForm } from "@/components/studio/SaveForm";
 
-export function InsightsEditor({ insights }: { insights: Insight[] }) {
+export function InsightsEditor({ insights, locale = "zh" }: { insights: Insight[]; locale?: "zh" | "en" }) {
   const [items, setItems] = useState(insights);
   const [index, setIndex] = useState(0);
   const current = items[index];
@@ -15,7 +15,42 @@ export function InsightsEditor({ insights }: { insights: Insight[] }) {
   }
 
   return (
-    <SaveForm documentKey="insights" buildValue={() => items}>
+    <SaveForm documentKey="insights" locale={locale} buildValue={() => items}>
+      <p>
+        <button
+          type="button"
+          onClick={() => {
+            setItems((list) => [
+              ...list,
+              {
+                slug: `note-${Date.now()}`,
+                date: "2026-12-21",
+                category: "资讯",
+                title: "新文章",
+                summary: "请填写摘要",
+                body: "请填写正文",
+              },
+            ]);
+            setIndex(items.length);
+          }}
+        >
+          新增文章
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            if (items.length < 2) return;
+            setItems((list) => list.filter((_, itemIndex) => itemIndex !== index));
+            setIndex(0);
+          }}
+        >
+          删除当前文章
+        </button>
+      </p>
+      <label>
+        路径标识
+        <input value={current.slug} onChange={(event) => patch({ slug: event.target.value })} />
+      </label>
       <label>
         选择文章
         <select value={index} onChange={(event) => setIndex(Number(event.target.value))}>

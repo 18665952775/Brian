@@ -23,7 +23,7 @@ export function HeroCarousel({
   useEffect(() => {
     for (const slide of slides) {
       const image = new Image();
-      image.src = slide.src;
+      image.src = slide.fallback ?? slide.src;
     }
   }, [slides]);
 
@@ -49,7 +49,9 @@ export function HeroCarousel({
         {slides.map((slide, slideIndex) => (
           <img
             key={slide.src}
-            src={slide.src}
+            src={slide.fallback ?? slide.src}
+            srcSet={slide.srcSet}
+            sizes="100vw"
             alt={slideIndex === index ? slide.alt : ""}
             width={slide.width}
             height={slide.height}

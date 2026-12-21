@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { LocaleLink } from "@/components/LocaleLink";
 import { getCatalog, getPublicCatalog } from "@/lib/content";
 import { getUi, searchCatalog } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
-  return { title: getUi(locale).searchTitle };
+  return pageMetadata({ title: getUi(locale).searchTitle, description: getUi(locale).searchLead, path: "/search" });
 }
 
 export default async function SearchPage({
@@ -17,7 +18,7 @@ export default async function SearchPage({
   const locale = await getLocale();
   const copy = getUi(locale);
   const catalog = await getPublicCatalog();
-  const source = await getCatalog();
+  const source = await getCatalog(locale);
   const query = (await searchParams).q?.trim() ?? "";
   const hits = searchCatalog(catalog, locale, query, source);
   const pages = [
@@ -35,7 +36,7 @@ export default async function SearchPage({
       <p className="kicker">{copy.search}</p>
       <h1>{copy.searchTitle}</h1>
       <p className="lead">{copy.searchLead}</p>
-      <form className="search-form" action="/search" method="get" role="search">
+      <form className="search-form" action={locale === "en" ? "/en/search" : "/search"} method="get" role="search">
         <label className="sr-only" htmlFor="search-page-q">
           {copy.search}
         </label>
@@ -57,7 +58,7 @@ export default async function SearchPage({
             <li key={hit.href}>
               <p className="kicker">{hit.kind}</p>
               <h2>
-                <Link href={hit.href}>{hit.title}</Link>
+                <LocaleLink href={hit.href}>{hit.title}</LocaleLink>
               </h2>
               <p>{hit.summary}</p>
             </li>
@@ -71,7 +72,7 @@ export default async function SearchPage({
               <li key={page.href}>
                 <p className="kicker">{copy.kindPage}</p>
                 <h2>
-                  <Link href={page.href}>{page.title}</Link>
+                  <LocaleLink href={page.href}>{page.title}</LocaleLink>
                 </h2>
                 <p>{page.summary}</p>
               </li>
@@ -81,7 +82,7 @@ export default async function SearchPage({
           <ul className="search-browse-links">
             {catalog.products.map((item) => (
               <li key={item.slug}>
-                <Link href={`/products/${item.slug}`}>{item.name}</Link>
+                <LocaleLink href={`/products/${item.slug}`}>{item.name}</LocaleLink>
               </li>
             ))}
           </ul>
@@ -89,7 +90,7 @@ export default async function SearchPage({
           <ul className="search-browse-links">
             {catalog.solutions.map((item) => (
               <li key={item.slug}>
-                <Link href={`/solutions/${item.slug}`}>{item.name}</Link>
+                <LocaleLink href={`/solutions/${item.slug}`}>{item.name}</LocaleLink>
               </li>
             ))}
           </ul>

@@ -1,20 +1,26 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { LocaleLink } from "@/components/LocaleLink";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { getPublicCatalog } from "@/lib/content";
 import { getUi } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { casePhoto, photos } from "@/lib/media";
+import { photoForSlot } from "@/lib/media-store";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: getUi(await getLocale()).cases };
+  const { casesIntro } = await getPublicCatalog();
+  return pageMetadata({ title: getUi(await getLocale()).cases, description: casesIntro.lead, path: "/cases" });
 }
 
 export default async function CasesPage() {
   const copy = getUi(await getLocale());
   const { casesIntro, cases } = await getPublicCatalog();
   const [featured, ...rest] = cases;
+  const casePhotos = Object.fromEntries(
+    await Promise.all(cases.map(async (item) => [item.slug, await photoForSlot(`case.${item.slug}`, casePhoto(item.slug))])),
+  );
   return (
     <main>
       <PageHero
@@ -23,7 +29,7 @@ export default async function CasesPage() {
         lead={casesIntro.lead}
         plateLabel={copy.deliveryCheck}
         plate={null}
-        image={featured ? casePhoto(featured.slug) : photos.factory}
+        image={await photoForSlot("page.cases", featured ? casePhoto(featured.slug) : photos.factory)}
       />
       <section className="band">
         <div className="band-inner">
@@ -43,21 +49,21 @@ export default async function CasesPage() {
                   <dt>{copy.work}</dt>
                   <dd>{featured.work}</dd>
                 </dl>
-                <Link className="text-link" href={`/cases/${featured.slug}`}>
+                <LocaleLink className="text-link" href={`/cases/${featured.slug}`}>
                   {copy.readFull}
-                </Link>
+                </LocaleLink>
               </div>
             </article>
           ) : null}
           <div className="module-matrix case-matrix">
             {rest.map((item) => (
-              <Link className="module-tile photo-card" href={`/cases/${item.slug}`} key={item.slug}>
-                <Photo photo={casePhoto(item.slug)} />
+              <LocaleLink className="module-tile photo-card" href={`/cases/${item.slug}`} key={item.slug}>
+                <Photo photo={casePhotos[item.slug] ?? casePhoto(item.slug)} />
                 <span className="tile-index">{item.code}</span>
                 <h3>{item.title}</h3>
                 <p>{item.summary}</p>
                 <span className="tile-go">{copy.readCase}</span>
-              </Link>
+              </LocaleLink>
             ))}
           </div>
         </div>
