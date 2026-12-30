@@ -24,6 +24,7 @@ export async function Photo({
           height={photo.height}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
+          style={photo.focus ? { objectPosition: photo.focus } : undefined}
         />
       </picture>
       <figcaption>{copy.sampleImage}</figcaption>

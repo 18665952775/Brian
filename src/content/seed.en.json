@@ -281,7 +281,7 @@
     {
       "slug": "logistics",
       "code": "S08",
-      "name": "Warehouse logistics",
+      "name": "Smart logistics",
       "summary": "For material receipt, kitting, and finished-goods shipping, with emphasis on lot location and work-order destination.",
       "body": "Manufacturing logistics needs to answer which bin a lot is in, which work order received it, and when finished goods shipped. The solution makes receipt, putaway, kitting, and shipping actions that can be looked up later. Sample solution.",
       "pains": ["Bin locations disagree with the books", "Kitting cannot find the matching work order", "Ship lots are written up afterwards"],

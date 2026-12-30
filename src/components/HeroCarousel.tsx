@@ -56,6 +56,7 @@ export function HeroCarousel({
             width={slide.width}
             height={slide.height}
             decoding="async"
+            style={slide.focus ? { objectPosition: slide.focus } : undefined}
             className={slideIndex === index ? "is-active" : undefined}
             aria-hidden={slideIndex === index ? undefined : true}
           />

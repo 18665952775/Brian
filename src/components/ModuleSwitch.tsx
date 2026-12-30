@@ -97,6 +97,7 @@ export function ModuleSwitch({
               width={current.photo.width}
               height={current.photo.height}
               decoding="async"
+              style={current.photo.focus ? { objectPosition: current.photo.focus } : undefined}
             />
             <figcaption>{sampleLabel}</figcaption>
           </figure>
