@@ -5,6 +5,7 @@ import type { Locale } from "@/lib/locale";
 
 export function SiteFooter({
   site,
+  locale,
   copy,
   catalog,
 }: {
@@ -22,7 +23,7 @@ export function SiteFooter({
   ];
 
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-locale={locale}>
       <div className="footer-inner">
         <div className="footer-brand-col">
           <p className="footer-brand">
@@ -33,7 +34,7 @@ export function SiteFooter({
           <p>{site.tagline}</p>
           <p className="footer-note">{site.footerNote}</p>
         </div>
-        <nav className="footer-col" aria-label={copy.footerProducts}>
+        <nav className="footer-col footer-products" aria-label={copy.footerProducts}>
           <p className="footer-heading">{copy.footerProducts}</p>
           <ul className="footer-links">
             {catalog.products.map((item) => (
@@ -43,7 +44,7 @@ export function SiteFooter({
             ))}
           </ul>
         </nav>
-        <nav className="footer-col" aria-label={copy.footerSolutions}>
+        <nav className="footer-col footer-solutions" aria-label={copy.footerSolutions}>
           <p className="footer-heading">{copy.footerSolutions}</p>
           <ul className="footer-links">
             {catalog.solutions.map((item) => (
@@ -53,7 +54,7 @@ export function SiteFooter({
             ))}
           </ul>
         </nav>
-        <nav className="footer-col" aria-label={copy.footerSite}>
+        <nav className="footer-col footer-site" aria-label={copy.footerSite}>
           <p className="footer-heading">{copy.footerSite}</p>
           <ul className="footer-links">
             {siteLinks.map((item) => (
