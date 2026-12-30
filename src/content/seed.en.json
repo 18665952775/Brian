@@ -123,10 +123,10 @@
       "slug": "execution",
       "code": "M02",
       "name": "Work-order execution",
-      "summary": "Stations start, report, pause, and finish along the process route. The record stays with the work order.",
-      "body": "The execution module is the screen teams use every day. Each operation has a clear entry condition and completion condition. An abnormal stop must record a reason, and a restart needs confirmation, so output is not lost in verbal handover.",
-      "capabilities": ["Start and report operations", "WIP quantity", "Stop reasons", "Locked process version"],
-      "outcomes": ["Output and operation progress share one source", "Shift handover has a record"]
+      "summary": "Stations start, pass, report, and finish along the process route. The record stays with the work order.",
+      "body": "The execution module is the screen teams use every day. Production data is entered in advance and matched automatically by model part number. Each operation has a clear entry condition and completion condition, and a unit that skips the preset route is blocked from the next station. On lot-based lines, each station scans a traveler card to verify the route and issues a new card for its output, so lot and quantity travel with the card. An abnormal stop must record a reason, and a restart needs confirmation, so output is not lost in verbal handover. WIP is counted in real time, with input, pass, fail, and first-pass yield per station. Alerts fire when quantity or quality limits are exceeded, helping teams clear defects and close work orders on time.",
+      "capabilities": ["Start and report operations", "WIP quantity", "Stop reasons", "Locked process version", "Auto-matched production data", "Enforced routing, no skipped steps", "Traveler cards between stations", "Order closure and limit alerts"],
+      "outcomes": ["Output and operation progress share one source", "Shift handover has a record", "Skipped steps are stopped at the station", "Progress and yield per station are always visible"]
     },
     {
       "slug": "material",
@@ -168,10 +168,37 @@
       "slug": "kanban",
       "code": "M07",
       "name": "Shop-floor boards",
-      "summary": "Show teams and the workshop the shift output, exceptions, and kit status, not a decorative visitor screen.",
-      "body": "Boards read execution data and trim it by role. The team sees its own orders and calls. The workshop sees exceptions across lines. Metrics use the same rules as reporting, so boards and reports do not disagree.",
-      "capabilities": ["Line progress", "Exception list", "Kit status", "Shift comparison"],
-      "outcomes": ["Shift problems are visible immediately", "Rules match the execution record"]
+      "summary": "Show teams and the workshop order progress, hourly output, first-pass yield, and exceptions, not a decorative visitor screen.",
+      "body": "Boards read execution data and trim it by role. The line board shows work-order progress, hourly output per station, first-pass yield, defect counts, and calls. The workshop screen sums up the day's input and output, the monthly output trend, and completion across lines, along with cross-line exceptions. Metrics use the same rules as reporting, so boards and reports do not disagree.",
+      "capabilities": ["Line progress", "Exception list", "Kit status", "Shift comparison", "Hourly output", "First-pass yield and defects", "Daily input and output", "Monthly output trend"],
+      "outcomes": ["Shift problems are visible immediately", "Rules match the execution record", "Work-order completion is clear at a glance"]
+    },
+    {
+      "slug": "repair",
+      "code": "M08",
+      "name": "Repair management",
+      "summary": "Defective units are locked and sent to repair, then return on an assigned route once fixed and released.",
+      "body": "The repair module takes in defects found at inspection and test. Test equipment uploads failures automatically, so technicians can review results and find the cause. A serial number under repair stays locked and cannot continue in production. Only after repair is done and the lock is released can it return to its line on the assigned route. Repair work, component locations, and replaced parts are stored under the serial number, along with the maker, lot, and date code of each replacement. Supervisors can check repair status and on-time repair rates at any time, and review reports by day, week, month, or model to trace symptoms back to the process.",
+      "capabilities": ["Automatic test-failure upload", "Defect lock", "Routed return after release", "Repair location and parts log", "On-time repair rate", "Reports by period and model"],
+      "outcomes": ["Unrepaired units cannot return to the line", "Full repair history by serial number", "Recurring defects leave evidence"]
+    },
+    {
+      "slug": "auxiliary",
+      "code": "M09",
+      "name": "Auxiliary materials",
+      "summary": "Control thawing, mixing, opening, issuing, and return of solder paste and red glue by barcode.",
+      "body": "Solder paste and red glue are sensitive to storage and usage time. The module keeps a ledger for each container, enforces first in, first out, and warns before expiry. Thawing, mixing, opening, issuing, and return to cold storage follow a configured flow. A barcode with no matching flow is rejected. Thawing cannot be confirmed early, mixing waits for thawing, and the next step waits for mixing. Material that exceeds its cumulative exposure after opening, or is locked for timeout, can only be scrapped, and an issued barcode cannot be issued again. At the line, the system checks that the material matches the model and stops the line if it was not scanned in. Thaw, mix, and usage times are shown live, and empty-container returns are recorded.",
+      "capabilities": ["Material ledger with FIFO", "Thaw and mix time control", "Exposure timeout lock", "Duplicate-issue prevention", "Material-to-model matching", "Cold-storage and empty returns"],
+      "outcomes": ["Unready material stays off the line", "Over-limit material is stopped in time", "Each container's status is visible"]
+    },
+    {
+      "slug": "wms",
+      "code": "M10",
+      "name": "Warehouse (WMS)",
+      "summary": "From material labels to receiving, picking, and counting, keep stock accurate and first in, first out.",
+      "body": "The warehouse module manages raw materials and finished goods moving in and out of storage. Suppliers can sign in and print labels by part number, so goods are scanned in and put away on arrival. For customer-supplied material, preset rules read the original reel label and register it automatically, cutting down on relabeling. Storekeepers receive and issue by PDA, bins update in real time, and kit availability is checked against the work-order schedule. With smart light-guided sensing racks, stock moves first in, first out by date code and lights guide each pick. The system warns before expiry and locks expired stock until someone confirms its release. Count gains and losses are posted in the system.",
+      "capabilities": ["Supplier label printing", "Original reel label parsing", "PDA receiving and issuing", "Kit check by work order", "Light-guided FIFO picking", "Expiry alerts and locks", "Real-time bin updates", "Count variance posting"],
+      "outcomes": ["Picking is guided and follows FIFO", "Expired stock is not issued by mistake", "Stock variances stay on record"]
     }
   ],
   "solutions": [
@@ -179,10 +206,10 @@
       "slug": "smt",
       "code": "S06",
       "name": "SMT placement",
-      "summary": "For placement lines covering loading, programs, stencils, and post-reflow checks, with emphasis on feeder stations and board records.",
-      "body": "Placement lines change over quickly. Feeders, programs, and stencils must match the work order. The solution checks the feeder setup and program version before start, then writes SPI and post-reflow results back to the same panel or serial number. Sample solution.",
-      "pains": ["Feeders and programs no longer match after changeover", "Stencil versions are confirmed by word of mouth", "Post-reflow defects are hard to trace to a feeder station"],
-      "approach": ["Work order locks the program and stencil", "Loading scans the feeder station", "Inspection results bind to the panel"]
+      "summary": "For SMT shops, from code assignment and loading to inspection and test, with one barcode linking every station.",
+      "body": "SMT lines change over often, and manual checks slip when feeders and reels multiply. The solution starts at PCB laser marking, where the system assigns a barcode and binds it to the work order and model. A new product or a model change needs first-article approval before the line opens. At loading, operators scan the feeder slot and reel, and the system checks them against the BOM and feeder table. A mismatch is blocked. Loading records go to IPQC automatically, and boards are released only after IPQC approval. With placement machines connected, stock is deducted per slot in real time. Remaining stock shows in green, yellow, and red: yellow allows splicing ahead of time, and an empty slot stops boards from entering. SPI and AOI results are uploaded, and failed boards move to repair automatically. They return along the assigned route only after repair is done and the lock is released. Solder paste and red glue thawing and mixing are controlled too. Station, inspection, and repair records share one serial number and can be traced by work order, model, or material lot.",
+      "pains": ["Manual checks at changeover let the wrong feeder or reel through", "Routes rely on memory, so skipped steps surface late", "A serial number is hard to trace to its lot and station", "Repair progress and replaced parts go unrecorded"],
+      "approach": ["System-assigned PCB laser codes bound to the work order", "First-article approval and IPQC loading review", "Scan-based checks against the BOM and feeder table", "Live stock deduction with color-coded low-stock alerts", "SPI and AOI upload, with failures sent to repair", "Repaired boards return on an assigned route after release"]
     },
     {
       "slug": "power-bank",
@@ -246,6 +273,15 @@
       "body": "A batch site needs to answer which materials a lot used, which operations it passed, and whether it was released. The solution uses the lot as the main line. An unreleased lot cannot enter the next operation. Sample solution.",
       "pains": ["Charge lots are written up afterwards", "Unreleased lots move to the next operation", "Output lots do not match raw materials"],
       "approach": ["Bind charges to lots", "Release gate", "Lot genealogy lookup"]
+    },
+    {
+      "slug": "chip-test",
+      "code": "S09",
+      "name": "Chip sorting and test",
+      "summary": "For chip removal, sorting, testing, and burn-in, with traveler cards linking raw lots to shipments.",
+      "body": "Part numbers and quantities change as chips are removed and sorted, so lot links must be recorded at every station. The solution splits the flow into material, production, and finished-goods stages. Each smallest pack of incoming material gets a unique barcode with lot, part number, maker, and quantity. Packs are scanned into a bin, then issued against ERP requisitions and bound to a work order. Production runs through chip removal, sorting, reflow re-tinning, tray loading, chip testing, burn-in, and OQC. Each station scans the traveler card to load and verify the route, then issues a new card for its output with station, quantity, and lot. Sorting converts the part-number label, and burn-in data is uploaded and bound to the work order. Finished goods can be scanned into stock only when every step is done and OQC has passed, and shipping links each card to the outbound order. The chain from raw lot to shipment can be traced in both directions.",
+      "pains": ["Finished lots are hard to match to raw lots after re-labeling", "Manual handoffs between steps hide skipped stations", "Burn-in data is kept apart from the work order", "The maker and lot are hard to find after shipment"],
+      "approach": ["Unique barcode per smallest pack, bound to a bin", "Issue against ERP requisitions and bind to work orders", "Scan traveler cards to load and verify each step", "Convert part-number labels after sorting", "Upload burn-in data and bind it to the work order", "Stock in only after all steps and OQC pass", "Link shipments to traveler cards for two-way tracing"]
     }
   ],
   "cases": [

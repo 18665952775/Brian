@@ -127,7 +127,7 @@ const ui = {
     heroPrev: "上一张",
     heroNext: "下一张",
     heroSlide: "首屏影像",
-    industries: ["SMT贴片", "移动电源", "物流", "电子组装", "机加与模具", "离散装配", "装备制造", "批次型制造", "其他"],
+    industries: ["SMT贴片", "移动电源", "物流", "电子组装", "机加与模具", "离散装配", "装备制造", "批次型制造", "芯片分选与测试", "其他"],
   },
   en: {
     skip: "Skip to content",
@@ -249,7 +249,7 @@ const ui = {
     heroPrev: "Previous image",
     heroNext: "Next image",
     heroSlide: "Hero image",
-    industries: ["SMT placement", "Power banks", "Warehouse logistics", "Electronics assembly", "Machining and tooling", "Discrete assembly", "Equipment manufacturing", "Batch manufacturing", "Other"],
+    industries: ["SMT placement", "Power banks", "Warehouse logistics", "Electronics assembly", "Machining and tooling", "Discrete assembly", "Equipment manufacturing", "Batch manufacturing", "Chip sorting and test", "Other"],
   },
 } as const;
 

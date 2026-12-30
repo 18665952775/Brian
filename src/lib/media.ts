@@ -40,6 +40,9 @@ const productPhotos: Record<string, PhotoRef> = {
   equipment: photos.machining,
   integration: photos.pda,
   kanban: photos.desk,
+  repair: photos.factory,
+  auxiliary: photos.iot,
+  wms: photos.agv,
 };
 
 const solutionPhotos: Record<string, PhotoRef> = {
@@ -51,6 +54,7 @@ const solutionPhotos: Record<string, PhotoRef> = {
   assembly: photos.factory,
   "equipment-build": photos.machining,
   batch: photos.quality,
+  "chip-test": photos.digitalWorkshop,
 };
 
 const casePhotos: Record<string, PhotoRef> = {
@@ -82,6 +86,9 @@ const homeModulePhotos: Record<string, PhotoRef> = {
   equipment: photos.machining,
   integration: photos.pda,
   kanban: photos.factory,
+  repair: photos.quality,
+  auxiliary: photos.iot,
+  wms: photos.agv,
 };
 
 export function homeModulePhoto(slug: string) {

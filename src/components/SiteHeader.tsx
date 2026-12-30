@@ -69,7 +69,7 @@ export function SiteHeader({
                 className={[
                   "nav-item",
                   children.length > 0 ? "has-sub" : "",
-                  item.href === "/solutions" ? "nav-solutions" : "",
+                  item.href === "/solutions" || item.href === "/products" ? "nav-grid" : "",
                   item.href === "/cases" || item.href === "/insights" ? "nav-wide" : "",
                 ]
                   .filter(Boolean)
