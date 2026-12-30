@@ -68,7 +68,7 @@ export default async function HomePage() {
             <h2>{copy.solutions}</h2>
             <p className="section-note">{copy.solutionsNote}</p>
           </div>
-          <div className="scene-card-row">
+          <div className={solutions.length % 3 === 0 && solutions.length % 4 !== 0 ? "scene-card-row is-three" : "scene-card-row"}>
             {solutions.map((item) => (
               <LocaleLink className="scene-card" href={`/solutions/${item.slug}`} key={item.slug}>
                 <Photo photo={solutionPhotos[item.slug]} />
