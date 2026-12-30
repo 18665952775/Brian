@@ -8,15 +8,22 @@ import { documentLocaleKey } from "@/lib/validate";
 
 const fallback = seed as Catalog;
 const fallbackEn = seedEn as Catalog;
-const catalogMemo = globalThis as unknown as { siteCatalog?: Partial<Record<Locale, Catalog>> };
+const catalogMemo = globalThis as unknown as {
+  siteCatalog?: Partial<Record<Locale, { version: string; catalog: Catalog }>>;
+};
 
 export function clearCatalogCache() {
   catalogMemo.siteCatalog = undefined;
 }
 
 async function readCatalog(locale: Locale): Promise<Catalog> {
+  // Other server instances and migrations write too, so reuse the copy only while the table is unchanged.
+  const [stamp] = await sql<{ version: string }>(
+    "select count(*)::text || ':' || coalesce(max(updated_at)::text, '') as version from site_documents",
+  );
+  const version = stamp?.version ?? "";
   const cached = catalogMemo.siteCatalog?.[locale];
-  if (cached) return cached;
+  if (cached && cached.version === version) return cached.catalog;
   const rows = await sql<{ key: string; value: unknown }>("select key, value from site_documents");
   const map = new Map(rows.map((row) => [row.key, row.value]));
   const base = locale === "en" ? fallbackEn : fallback;
@@ -34,7 +41,7 @@ async function readCatalog(locale: Locale): Promise<Catalog> {
     catalog.site = { ...catalog.site, legalName: chineseSite.legalName };
     catalog.about = { ...catalog.about, headline: chineseSite.legalName };
   }
-  catalogMemo.siteCatalog = { ...catalogMemo.siteCatalog, [locale]: catalog };
+  catalogMemo.siteCatalog = { ...catalogMemo.siteCatalog, [locale]: { version, catalog } };
   return catalog;
 }
 

@@ -34,4 +34,4 @@ npm run preview -- --port 3000 --hostname 127.0.0.1
 npm run build
 ```
 
-构建结束后会在已配置数据库时执行 `migrations/`。
+构建结束后会在已配置数据库时执行 `migrations/`。服务启动后的首次查询也会补跑尚未应用的迁移，结果可在 `/studio/ops` 查看。新增迁移后运行 `npm run migrations`，把迁移内容打包进 `src/lib/migrations.generated.ts` 并一起提交。
