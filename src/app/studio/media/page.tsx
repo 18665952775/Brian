@@ -1,7 +1,8 @@
 import { MediaEditor } from "@/components/studio/MediaEditor";
 import { getCatalog } from "@/lib/content";
-import { casePhoto, insightPhoto, productPhoto, solutionPhoto } from "@/lib/media";
-import { MEDIA_SLOTS, photoForSlot } from "@/lib/media-store";
+import { casePhoto, homeModuleSlot, insightPhoto, solutionPhoto } from "@/lib/media";
+import { MEDIA_SLOTS, photoForSlot, productImage } from "@/lib/media-store";
+import { productTree } from "@/lib/products";
 
 export default async function StudioMediaPage() {
   const catalog = await getCatalog();
@@ -12,12 +13,20 @@ export default async function StudioMediaPage() {
       preview: (await photoForSlot(item.slot)).src,
     })),
   );
-  const dynamicSlots = [
-    ...catalog.products.map((item) => ({
+  const tree = productTree(catalog.products);
+  const productSlots = await Promise.all([
+    ...tree.map(async ({ system }) => ({
+      slot: homeModuleSlot(system.slug),
+      label: `首页·${system.name}`,
+      preview: (await productImage(catalog.products, system.slug, "home")).src,
+    })),
+    ...tree.flatMap(({ system, modules }) => [system, ...modules]).map(async (item) => ({
       slot: `product.${item.slug}`,
       label: `产品·${item.name}`,
-      fallback: productPhoto(item.slug),
+      preview: (await productImage(catalog.products, item.slug, "product")).src,
     })),
+  ]);
+  const dynamicSlots = [
     ...catalog.solutions.map((item) => ({
       slot: `solution.${item.slug}`,
       label: `方案·${item.name}`,
@@ -46,7 +55,7 @@ export default async function StudioMediaPage() {
     <main>
       <h1>图片</h1>
       <p className="lead">上传后会转成 WebP，并替换对应位置的公开配图。</p>
-      <MediaEditor slots={[...fixed, ...dynamic]} />
+      <MediaEditor slots={[...fixed, ...productSlots, ...dynamic]} />
     </main>
   );
 }

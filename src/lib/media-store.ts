@@ -1,5 +1,7 @@
 import { sql } from "@/lib/db";
-import { photos, type PhotoRef } from "@/lib/media";
+import type { Product } from "@/content/types";
+import { homeModuleSlot, photos, productPhoto, type PhotoRef } from "@/lib/media";
+import { findProduct } from "@/lib/products";
 
 export type MediaSlot = {
   slot: string;
@@ -12,16 +14,6 @@ export const MEDIA_SLOTS: MediaSlot[] = [
   { slot: "hero.1", label: "首页轮播 2", fallback: photos.bigData },
   { slot: "hero.2", label: "首页轮播 3", fallback: photos.iot },
   { slot: "hero.3", label: "首页轮播 4", fallback: photos.agv },
-  { slot: "home.planning", label: "首页·计划与排程", fallback: photos.desk },
-  { slot: "home.execution", label: "首页·工单执行", fallback: photos.line },
-  { slot: "home.material", label: "首页·物料与在制", fallback: photos.kitting },
-  { slot: "home.quality", label: "首页·质量与追溯", fallback: photos.quality },
-  { slot: "home.equipment", label: "首页·设备与安灯", fallback: photos.machining },
-  { slot: "home.integration", label: "首页·采集与集成", fallback: photos.pda },
-  { slot: "home.kanban", label: "首页·现场看板", fallback: photos.factory },
-  { slot: "home.repair", label: "首页·维修管理", fallback: photos.quality },
-  { slot: "home.auxiliary", label: "首页·辅料管理", fallback: photos.iot },
-  { slot: "home.wms", label: "首页·仓储管理（WMS）", fallback: photos.agv },
   { slot: "page.products", label: "产品页首图", fallback: photos.line },
   { slot: "page.solutions", label: "方案页首图", fallback: photos.factory },
   { slot: "page.cases", label: "案例页首图", fallback: photos.kitting },
@@ -54,6 +46,18 @@ export async function latestMedia(slot: string): Promise<PhotoRef | null> {
 
 export async function photoForSlot(slot: string, fallback = slotFallback(slot)): Promise<PhotoRef> {
   return (await latestMedia(slot)) ?? fallback;
+}
+
+/** A system without its own upload keeps the image uploaded for a module folded into it. */
+export async function productImage(products: Product[], slug: string, place: "home" | "product"): Promise<PhotoRef> {
+  const found = findProduct(products, slug);
+  const folded = found?.kind === "system" ? found.node.merged.map((item) => item.slug) : [];
+  const fallback = productPhoto(slug);
+  for (const candidate of [slug, ...folded]) {
+    const stored = await latestMedia(place === "home" ? homeModuleSlot(candidate) : `product.${candidate}`);
+    if (stored) return { ...stored, alt: fallback.alt };
+  }
+  return fallback;
 }
 
 export async function listLatestMedia() {

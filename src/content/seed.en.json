@@ -60,8 +60,8 @@
   },
   "productsIntro": {
     "kicker": "Product modules",
-    "headline": "Split the work the way execution is actually done, then bring it back to the work order.",
-    "lead": "Modules can go live in stages. Each one reads and writes the same work-order and lot data, so teams do not reconcile systems a second time."
+    "headline": "Five systems for production, warehousing, equipment, work instructions, and data collection.",
+    "lead": "Systems can go live in stages. MES follows the work order, while warehousing, equipment, work instructions, and data collection share the same order and lot data."
   },
   "solutionsIntro": {
     "kicker": "Industry solutions",
@@ -111,13 +111,59 @@
   },
   "products": [
     {
+      "slug": "mes",
+      "code": "P01",
+      "name": "MES (Manufacturing Execution)",
+      "summary": "Run the full process from scheduling and execution to quality traceability, led by work orders and barcodes.",
+      "body": "MES carries the plan into every work order and operation. Production data is entered in advance and matched automatically by model part number. Loading steps check material against the BOM by scan, and a unit that skips the route cannot enter the next station. WIP is counted in real time, and defects found at inspection go to repair before returning on an assigned route. Station, inspection, and repair records share one barcode and can be traced by work order, model, or material lot, while boards show output, first-pass yield, and top defects. Every module reads and writes the same order and lot data and can go live line by line.",
+      "capabilities": ["Auto-matched production data", "Scan-based loading checks", "Enforced routing", "WIP tracking and order closure", "End-to-end barcode tracing", "Real-time production boards"],
+      "outcomes": ["Wrong material and skipped steps stop at the station", "Work-order progress is always visible", "Quality issues trace back to lot and operation"]
+    },
+    {
+      "slug": "iwms",
+      "code": "P02",
+      "name": "IWMS (Intelligent Warehousing)",
+      "summary": "From material labels to receiving, picking, and counting, keep stock accurate and first in, first out.",
+      "body": "IWMS manages raw materials and finished goods moving in and out of storage. Suppliers can sign in and print labels by part number, so goods are scanned in and put away on arrival. For customer-supplied material, preset rules read the original reel label and register it automatically, cutting down on relabeling. Storekeepers receive and issue by PDA, bins update in real time, and kit availability is checked against the work-order schedule. With smart light-guided sensing racks, stock moves first in, first out by date code and lights guide each pick. The system warns before expiry and locks expired stock until someone confirms its release. Count gains and losses are posted in the system.",
+      "capabilities": ["Supplier label printing", "Original reel label parsing", "PDA receiving and issuing", "Kit check by work order", "Light-guided FIFO picking", "Expiry alerts and locks", "Real-time bin updates", "Count variance posting"],
+      "outcomes": ["Picking is guided and follows FIFO", "Expired stock is not issued by mistake", "Stock variances stay on record"]
+    },
+    {
+      "slug": "ems",
+      "code": "P03",
+      "name": "EMS (Equipment Management)",
+      "summary": "Record equipment status, downtime, and calls so the team responds on one board.",
+      "body": "EMS first makes equipment status trustworthy: running, waiting for material, fault, or maintenance. Andon calls enter the team queue, and response time can be counted. With IOT data collection in place, status can update from equipment signals.",
+      "capabilities": ["Equipment status", "Downtime codes", "Andon calls", "Maintenance due alerts"],
+      "outcomes": ["Stop reasons can be grouped", "The response stays in the system"]
+    },
+    {
+      "slug": "esop",
+      "code": "P04",
+      "name": "ESOP (Electronic Work Instructions)",
+      "summary": "Manage work instructions in one place and show them on station screens by product and operation.",
+      "body": "ESOP replaces paper work instructions at the station with electronic files. Process engineers maintain files and versions centrally and release them to the right stations. At changeover or when the work order switches, the station screen opens the instructions for that product and operation, so operators see the current version. Updates are replaced from one place, which saves swapping paper station by station.",
+      "capabilities": ["Central instruction library", "Version and release control", "Match by product and operation", "Station screen display"],
+      "outcomes": ["Stations use the current version", "Less searching for files at changeover"]
+    },
+    {
+      "slug": "iot",
+      "code": "P05",
+      "name": "IOT (IoT Data Collection)",
+      "summary": "Connect production equipment, inspection equipment, and barcode terminals so shop-floor data flows in automatically.",
+      "body": "IOT collects and delivers shop-floor data automatically. Connected placement machines report material usage, SPI, AOI, and test equipment upload results, burn-in data is bound to the work order, and barcode terminals handle scanning. The system also syncs documents such as material requisitions with ERP and other upstream systems, with a clear boundary on which fields follow upstream and which follow shop-floor collection. A failed interface enters a retry queue instead of dropping data silently.",
+      "capabilities": ["Barcode collection", "Equipment interfaces", "Live usage from placement machines", "Inspection and test data upload", "Upstream document sync", "Failure retry queue"],
+      "outcomes": ["Key data is entered once", "Interface exceptions stay visible"]
+    },
+    {
       "slug": "planning",
       "code": "M01",
       "name": "Planning and scheduling",
       "summary": "Receive orders and plans, create executable work orders, and set start order from line capacity.",
       "body": "The planning module turns upstream orders into work orders the shop can run. Scheduling considers the line calendar, changeover time, and expected material arrival. The result is released to the floor as a work-order queue, not left in a planner's sheet.",
       "capabilities": ["Split and merge work orders", "Line calendar and changeover", "Kitting check entry", "Plan-change history"],
-      "outcomes": ["The floor sees a queue that can start", "Changes trace back to the original plan"]
+      "outcomes": ["The floor sees a queue that can start", "Changes trace back to the original plan"],
+      "parent": "mes"
     },
     {
       "slug": "execution",
@@ -126,7 +172,8 @@
       "summary": "Stations start, pass, report, and finish along the process route. The record stays with the work order.",
       "body": "The execution module is the screen teams use every day. Production data is entered in advance and matched automatically by model part number. Each operation has a clear entry condition and completion condition, and a unit that skips the preset route is blocked from the next station. On lot-based lines, each station scans a traveler card to verify the route and issues a new card for its output, so lot and quantity travel with the card. An abnormal stop must record a reason, and a restart needs confirmation, so output is not lost in verbal handover. WIP is counted in real time, with input, pass, fail, and first-pass yield per station. Alerts fire when quantity or quality limits are exceeded, helping teams clear defects and close work orders on time.",
       "capabilities": ["Start and report operations", "WIP quantity", "Stop reasons", "Locked process version", "Auto-matched production data", "Enforced routing, no skipped steps", "Traveler cards between stations", "Order closure and limit alerts"],
-      "outcomes": ["Output and operation progress share one source", "Shift handover has a record", "Skipped steps are stopped at the station", "Progress and yield per station are always visible"]
+      "outcomes": ["Output and operation progress share one source", "Shift handover has a record", "Skipped steps are stopped at the station", "Progress and yield per station are always visible"],
+      "parent": "mes"
     },
     {
       "slug": "material",
@@ -135,7 +182,8 @@
       "summary": "Issue, return, and transfer by work order, and record lot destination and lineside stock.",
       "body": "The material module tracks physical movement. Issues bind to the work order and lot. Lineside remainder can return or carry to the next work order. WIP location updates by operation, so a count can match the floor.",
       "capabilities": ["Issue to the work order", "Lot binding", "Lineside store", "WIP transfer"],
-      "outcomes": ["Shortages appear before start", "Lot destination can be traced back"]
+      "outcomes": ["Shortages appear before start", "Lot destination can be traced back"],
+      "parent": "mes"
     },
     {
       "slug": "quality",
@@ -144,7 +192,8 @@
       "summary": "Write inspection items, decisions, and reject handling into the operation, and look back by lot or serial number.",
       "body": "Quality is not a single inspection sheet after completion. Key operations can require checks. Rejected units go to hold and block later operations. Trace grain follows the product: lot, serial number, or both.",
       "capabilities": ["In-process inspection", "Reject hold", "Rework route", "Forward and backward trace"],
-      "outcomes": ["Defects stop at the current operation", "Complaints can return to the lot and operation"]
+      "outcomes": ["Defects stop at the current operation", "Complaints can return to the lot and operation"],
+      "parent": "mes"
     },
     {
       "slug": "equipment",
@@ -153,7 +202,9 @@
       "summary": "Record equipment status, downtime, and calls so the team responds on one board.",
       "body": "The equipment module first makes status trustworthy: running, waiting for material, fault, or maintenance. Andon calls enter the team queue, and response time can be counted. With collection in place, status can update from equipment signals.",
       "capabilities": ["Equipment status", "Downtime codes", "Andon calls", "Maintenance due alerts"],
-      "outcomes": ["Stop reasons can be grouped", "The response stays in the system"]
+      "outcomes": ["Stop reasons can be grouped", "The response stays in the system"],
+      "parent": "ems",
+      "merged": true
     },
     {
       "slug": "integration",
@@ -162,7 +213,9 @@
       "summary": "Connect barcodes, inspection equipment, and upstream systems to reduce manual transcription.",
       "body": "The integration module sets a clear data boundary: which fields follow ERP or planning, and which follow shop-floor collection. A failed interface enters a retry queue instead of dropping data silently.",
       "capabilities": ["Barcode collection", "Equipment interfaces", "Upstream document sync", "Failure retry queue"],
-      "outcomes": ["Key data is entered once", "Interface exceptions stay visible"]
+      "outcomes": ["Key data is entered once", "Interface exceptions stay visible"],
+      "parent": "iot",
+      "merged": true
     },
     {
       "slug": "kanban",
@@ -171,7 +224,8 @@
       "summary": "Show teams and the workshop order progress, hourly output, first-pass yield, and exceptions, not a decorative visitor screen.",
       "body": "Boards read execution data and trim it by role. The line board shows work-order progress, hourly output per station, first-pass yield, defect counts, and calls. The workshop screen sums up the day's input and output, the monthly output trend, and completion across lines, along with cross-line exceptions. Metrics use the same rules as reporting, so boards and reports do not disagree.",
       "capabilities": ["Line progress", "Exception list", "Kit status", "Shift comparison", "Hourly output", "First-pass yield and defects", "Daily input and output", "Monthly output trend"],
-      "outcomes": ["Shift problems are visible immediately", "Rules match the execution record", "Work-order completion is clear at a glance"]
+      "outcomes": ["Shift problems are visible immediately", "Rules match the execution record", "Work-order completion is clear at a glance"],
+      "parent": "mes"
     },
     {
       "slug": "repair",
@@ -180,7 +234,8 @@
       "summary": "Defective units are locked and sent to repair, then return on an assigned route once fixed and released.",
       "body": "The repair module takes in defects found at inspection and test. Test equipment uploads failures automatically, so technicians can review results and find the cause. A serial number under repair stays locked and cannot continue in production. Only after repair is done and the lock is released can it return to its line on the assigned route. Repair work, component locations, and replaced parts are stored under the serial number, along with the maker, lot, and date code of each replacement. Supervisors can check repair status and on-time repair rates at any time, and review reports by day, week, month, or model to trace symptoms back to the process.",
       "capabilities": ["Automatic test-failure upload", "Defect lock", "Routed return after release", "Repair location and parts log", "On-time repair rate", "Reports by period and model"],
-      "outcomes": ["Unrepaired units cannot return to the line", "Full repair history by serial number", "Recurring defects leave evidence"]
+      "outcomes": ["Unrepaired units cannot return to the line", "Full repair history by serial number", "Recurring defects leave evidence"],
+      "parent": "mes"
     },
     {
       "slug": "auxiliary",
@@ -189,7 +244,8 @@
       "summary": "Control thawing, mixing, opening, issuing, and return of solder paste and red glue by barcode.",
       "body": "Solder paste and red glue are sensitive to storage and usage time. The module keeps a ledger for each container, enforces first in, first out, and warns before expiry. Thawing, mixing, opening, issuing, and return to cold storage follow a configured flow. A barcode with no matching flow is rejected. Thawing cannot be confirmed early, mixing waits for thawing, and the next step waits for mixing. Material that exceeds its cumulative exposure after opening, or is locked for timeout, can only be scrapped, and an issued barcode cannot be issued again. At the line, the system checks that the material matches the model and stops the line if it was not scanned in. Thaw, mix, and usage times are shown live, and empty-container returns are recorded.",
       "capabilities": ["Material ledger with FIFO", "Thaw and mix time control", "Exposure timeout lock", "Duplicate-issue prevention", "Material-to-model matching", "Cold-storage and empty returns"],
-      "outcomes": ["Unready material stays off the line", "Over-limit material is stopped in time", "Each container's status is visible"]
+      "outcomes": ["Unready material stays off the line", "Over-limit material is stopped in time", "Each container's status is visible"],
+      "parent": "mes"
     },
     {
       "slug": "wms",
@@ -198,7 +254,9 @@
       "summary": "From material labels to receiving, picking, and counting, keep stock accurate and first in, first out.",
       "body": "The warehouse module manages raw materials and finished goods moving in and out of storage. Suppliers can sign in and print labels by part number, so goods are scanned in and put away on arrival. For customer-supplied material, preset rules read the original reel label and register it automatically, cutting down on relabeling. Storekeepers receive and issue by PDA, bins update in real time, and kit availability is checked against the work-order schedule. With smart light-guided sensing racks, stock moves first in, first out by date code and lights guide each pick. The system warns before expiry and locks expired stock until someone confirms its release. Count gains and losses are posted in the system.",
       "capabilities": ["Supplier label printing", "Original reel label parsing", "PDA receiving and issuing", "Kit check by work order", "Light-guided FIFO picking", "Expiry alerts and locks", "Real-time bin updates", "Count variance posting"],
-      "outcomes": ["Picking is guided and follows FIFO", "Expired stock is not issued by mistake", "Stock variances stay on record"]
+      "outcomes": ["Picking is guided and follows FIFO", "Expired stock is not issued by mistake", "Stock variances stay on record"],
+      "parent": "iwms",
+      "merged": true
     }
   ],
   "solutions": [

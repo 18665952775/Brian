@@ -151,23 +151,37 @@ function contactPage(value: unknown) {
 }
 
 function products(value: unknown) {
-  if (!Array.isArray(value) || value.length < 1 || value.length > 20) return null;
+  if (!Array.isArray(value) || value.length < 1 || value.length > 60) return null;
   const items = [];
   const slugs = new Set<string>();
   for (const entry of value) {
     const row = record(entry);
     const slug = slugOf(row?.slug);
     const code = text(row?.code, 20);
-    const name = text(row?.name, 40);
+    const name = text(row?.name, 60);
     const summary = text(row?.summary, 240);
     const body = text(row?.body, 2000);
     const capabilities = textList(row?.capabilities, 12, 40);
     const outcomes = textList(row?.outcomes, 12, 80);
     if (!slug || code === null || !name || summary === null || body === null || !capabilities || !outcomes) return null;
     if (slugs.has(slug)) return null;
+    const parent = row?.parent === undefined || row.parent === "" ? "" : slugOf(row.parent);
+    if (parent === null) return null;
     slugs.add(slug);
-    items.push({ slug, code, name, summary, body, capabilities, outcomes });
+    items.push({
+      slug,
+      code,
+      name,
+      summary,
+      body,
+      capabilities,
+      outcomes,
+      ...(parent ? { parent, ...(row?.merged === true ? { merged: true } : {}) } : {}),
+    });
   }
+  const systems = new Set(items.filter((item) => !("parent" in item)).map((item) => item.slug));
+  if (systems.size === 0) return null;
+  if (items.some((item) => "parent" in item && !systems.has(item.parent as string))) return null;
   return items;
 }
 

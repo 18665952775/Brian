@@ -1,4 +1,5 @@
 import { findDownload, getPublicCatalog } from "@/lib/content";
+import { productTree } from "@/lib/products";
 
 export async function GET(request: Request) {
   const token = new URL(request.url).searchParams.get("token")?.trim() ?? "";
@@ -12,7 +13,10 @@ export async function GET(request: Request) {
     "",
     catalog.site.sampleNotice,
     "",
-    ...catalog.products.map((item) => `${item.name}：${item.summary}`),
+    ...productTree(catalog.products).flatMap(({ system, modules }) => [
+      `${system.name}：${system.summary}`,
+      ...modules.map((item) => `  - ${item.name}：${item.summary}`),
+    ]),
     "",
     `${catalog.site.contactPhone} ${catalog.site.contactEmail}`,
     catalog.site.contactAddress,

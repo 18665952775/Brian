@@ -36,6 +36,10 @@ export type Product = {
   body: string;
   capabilities: string[];
   outcomes: string[];
+  /** Slug of the top-level system this module belongs to. Absent on systems. */
+  parent?: string;
+  /** Content lives on the parent system page; this module's URL redirects there. */
+  merged?: boolean;
 };
 
 export type Solution = {

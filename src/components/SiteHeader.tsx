@@ -8,7 +8,7 @@ import type { SiteContent } from "@/content/types";
 import type { Locale } from "@/lib/locale";
 import { barePath, localeHref } from "@/lib/paths";
 
-export type NavChild = { href: string; label: string };
+export type NavChild = { href: string; label: string; nested?: string[] };
 
 export function SiteHeader({
   site,
@@ -69,7 +69,8 @@ export function SiteHeader({
                 className={[
                   "nav-item",
                   children.length > 0 ? "has-sub" : "",
-                  item.href === "/solutions" || item.href === "/products" ? "nav-grid" : "",
+                  item.href === "/solutions" ? "nav-grid" : "",
+                  item.href === "/products" ? "nav-systems" : "",
                   item.href === "/cases" || item.href === "/insights" ? "nav-wide" : "",
                 ]
                   .filter(Boolean)
@@ -108,7 +109,7 @@ export function SiteHeader({
                         key={child.href}
                         href={localeHref(locale, child.href)}
                         prefetch
-                        aria-current={pathname === child.href ? "page" : undefined}
+                        aria-current={pathname === child.href || child.nested?.includes(pathname) ? "page" : undefined}
                         onClick={closeMenu}
                       >
                         {child.label}
