@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { hasSolutionExtras } from "@/content/solution-flows";
 import type { Solution } from "@/content/types";
 import { lines, SaveForm } from "@/components/studio/SaveForm";
 
@@ -52,6 +53,9 @@ export function SolutionsEditor({ solutions, locale = "zh" }: { solutions: Solut
         路径标识
         <input value={current.slug} onChange={(event) => patch({ slug: event.target.value })} />
       </label>
+      {hasSolutionExtras(current.slug) ? (
+        <p className="muted">本方案的认证标注、产线与车间配图和流程图随路径标识 {current.slug} 显示，保存文案后会保留。修改路径标识后这些内容将不再显示。</p>
+      ) : null}
       <label>
         选择方案
         <select value={index} onChange={(event) => setIndex(Number(event.target.value))}>

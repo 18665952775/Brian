@@ -5,6 +5,8 @@ export type PhotoRef = {
   alt: string;
   width: number;
   height: number;
+  /** Product shot whose subject must stay fully in frame. */
+  framed?: boolean;
 };
 
 function shot(file: string, alt: string, width: number, height: number): PhotoRef {
@@ -30,6 +32,9 @@ export const photos = {
   bigData: shot("factory-big-data", "示例影像：俯瞰产线的生产大数据监控室", 1280, 720),
   iot: shot("factory-iot", "示例影像：产线上的物联网传感器与手持终端", 1280, 720),
   agv: shot("smart-agv", "示例影像：车间通道里运送料箱的智能AGV", 1280, 720),
+  powerBank: { ...shot("power-bank", "示例影像：三款充电宝和一根充电线", 1280, 720), framed: true },
+  powerBankLine: shot("power-bank-auto-line", "示例影像：移动电源车间全自动生产线", 1024, 576),
+  powerBankWorkshop: shot("power-bank-workshop", "示例影像：移动电源车间里成排的测试柜", 1024, 576),
 } as const satisfies Record<string, PhotoRef>;
 
 const productPhotos: Record<string, PhotoRef> = {
@@ -52,7 +57,7 @@ const productPhotos: Record<string, PhotoRef> = {
 
 const solutionPhotos: Record<string, PhotoRef> = {
   smt: photos.line,
-  "power-bank": photos.factory,
+  "power-bank": photos.powerBank,
   logistics: photos.kitting,
   electronics: photos.line,
   machining: photos.machining,

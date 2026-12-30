@@ -273,10 +273,10 @@
       "slug": "power-bank",
       "code": "S07",
       "name": "Power banks",
-      "summary": "For cell sorting, assembly, aging, and packing, with emphasis on cell lots and finished serials.",
-      "body": "A power bank needs the cell lot, protection board, and aging result under one finished serial. A unit that has not finished aging or inspection cannot enter packing. Sample solution.",
-      "pains": ["Cell lots do not match finished units", "Aging results are written up afterwards", "Missed checks are hard to stop before packing"],
-      "approach": ["Bind cell lots to the work order", "Write aging results to the serial number", "Release check before packing"]
+      "summary": "For power bank assembly, testing, packing, and warehousing, with routing, repair, and rework controlled step by step.",
+      "body": "Power bank production has many steps, with frequent tests and inspections. The solution links assembly, testing, and packing into one route. It starts with main board and protection board tests, then moves through laser welding and post-weld inspection, screw fastening, battery pack binding, and pulse welding. After the semi-finished test, the pack goes into its housing and is bound to a finished-unit serial number. Aging, leak inspection, finished-unit testing, customer data upload, and dimension inspection follow, then carton packing, FQC inspection, and scan-based stock-in and stock-out. Steps run in route order. Where a step has a repair path, a failed unit goes to that repair and returns to an assigned step. Units that fail aging, leak inspection, finished-unit testing, or dimension inspection go back to the semi-finished test after repair to be verified again. A separate battery pack assembly flow covers the protection board test, pack binding, laser welding, post-weld inspection, tab forming, and pack dimension inspection.",
+      "pains": ["With many tests and inspections, skipped steps are hard to spot", "The link between battery pack and finished serial number is unclear", "No shared rule for where a repaired unit rejoins the line", "Stock-in and stock-out records are scattered"],
+      "approach": ["Run every step in route order", "Bind battery packs and finished-unit serial numbers", "Send failed units to the matching repair step", "Return repaired units to an assigned step", "Include customer data upload in the route", "Scan into and out of stock after FQC inspection"]
     },
     {
       "slug": "logistics",
