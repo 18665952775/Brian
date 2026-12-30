@@ -107,6 +107,16 @@ const ui = {
     formNetwork: "网络异常，请稍后重试。",
     formBadRequest: "请求格式不正确。",
     formRequired: "请填写工厂名称、联系人称呼和电话。",
+    formRateLimit: "提交过于频繁，请稍后再试。",
+    formChallenge: "请完成计算题后再提交。",
+    formChallengeLabel: "计算题",
+    formEmailInvalid: "邮箱格式不正确。",
+    formMessageSubmit: "提交留言",
+    formMessageOk: "已收到留言。站点负责人可在内容管理中查看。",
+    formDownloadSubmit: "提交并下载资料",
+    formDownloadOk: "资料已开始下载。",
+    contactMessage: "留言",
+    contactDownload: "下载资料",
     footerProducts: "产品模块",
     footerSolutions: "行业方案",
     footerSite: "站点",
@@ -219,6 +229,16 @@ const ui = {
     formNetwork: "Network error. Please try again.",
     formBadRequest: "The request format is invalid.",
     formRequired: "Please fill in the factory name, contact name, and phone.",
+    formRateLimit: "Too many submissions. Please try again later.",
+    formChallenge: "Please complete the calculation before submitting.",
+    formChallengeLabel: "Calculation",
+    formEmailInvalid: "The email format is invalid.",
+    formMessageSubmit: "Send message",
+    formMessageOk: "Message received. The site owner can review it in content management.",
+    formDownloadSubmit: "Submit and download",
+    formDownloadOk: "The download has started.",
+    contactMessage: "Message",
+    contactDownload: "Download materials",
     footerProducts: "Products",
     footerSolutions: "Solutions",
     footerSite: "Site",
@@ -276,14 +296,7 @@ function localizeNode(current: unknown, zh: unknown, en: unknown): unknown {
 }
 
 export function localizeCatalog(catalog: Catalog, locale: Locale): Catalog {
-  if (locale !== "en") return catalog;
-  const translated = localizeNode(catalog, zhSeed, enSeed) as Catalog;
-  translated.site.legalName = catalog.site.legalName;
-  translated.about.headline = catalog.site.legalName;
-  translated.about.facts = translated.about.facts.map((fact, index) =>
-    index === 0 ? { ...fact, value: catalog.site.legalName } : fact,
-  );
-  return translated;
+  return locale === "en" ? catalog : catalog;
 }
 
 export type SearchHit = {

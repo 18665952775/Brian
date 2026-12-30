@@ -1,18 +1,28 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { LocaleLink } from "@/components/LocaleLink";
 import { Photo } from "@/components/Photo";
 import { getPublicCatalog } from "@/lib/content";
 import { getUi } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
-import { photos, productPhoto } from "@/lib/media";
+import { productPhoto } from "@/lib/media";
+import { photoForSlot } from "@/lib/media-store";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: getUi(await getLocale()).products };
+  const { productsIntro } = await getPublicCatalog();
+  return pageMetadata({
+    title: getUi(await getLocale()).products,
+    description: productsIntro.lead,
+    path: "/products",
+  });
 }
 
 export default async function ProductsPage() {
   const copy = getUi(await getLocale());
   const { productsIntro, products } = await getPublicCatalog();
+  const productPhotos = Object.fromEntries(
+    await Promise.all(products.map(async (item) => [item.slug, await photoForSlot(`product.${item.slug}`, productPhoto(item.slug))])),
+  );
 
   return (
     <main>
@@ -23,7 +33,7 @@ export default async function ProductsPage() {
             <h1>{productsIntro.headline}</h1>
             <p className="lead">{productsIntro.lead}</p>
           </div>
-          <Photo photo={photos.line} priority className="hero-photo" />
+          <Photo photo={await photoForSlot("page.products")} priority className="hero-photo" />
         </div>
       </section>
 
@@ -52,11 +62,11 @@ export default async function ProductsPage() {
                       <li key={capability}>{capability}</li>
                     ))}
                   </ul>
-                  <Link className="btn ghost" href={`/products/${item.slug}`}>
+                  <LocaleLink className="btn ghost" href={`/products/${item.slug}`}>
                     {copy.enterModule}
-                  </Link>
+                  </LocaleLink>
                 </div>
-                <Photo photo={productPhoto(item.slug)} />
+                <Photo photo={productPhotos[item.slug]} />
               </article>
             ))}
           </div>

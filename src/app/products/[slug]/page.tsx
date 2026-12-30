@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { LocaleLink } from "@/components/LocaleLink";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
 import { getPublicCatalog } from "@/lib/content";
 import { getUi } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { productPhoto } from "@/lib/media";
+import { photoForSlot } from "@/lib/media-store";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -14,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const copy = getUi(await getLocale());
   const { products } = await getPublicCatalog();
   const item = products.find((product) => product.slug === slug);
-  return { title: item?.name ?? copy.products };
+  return pageMetadata({ title: item?.name ?? copy.products, description: item?.summary ?? copy.products, path: `/products/${slug}` });
 }
 
 export default async function ProductDetailPage({ params }: Props) {
@@ -32,13 +34,13 @@ export default async function ProductDetailPage({ params }: Props) {
         lead={item.summary}
         plateLabel={copy.moduleCaps}
         plate={null}
-        image={productPhoto(item.slug)}
+        image={await photoForSlot(`product.${item.slug}`, productPhoto(item.slug))}
         nav={
           <nav className="subnav" aria-label={copy.pageContents}>
             <a href="#intro">{copy.moduleIntro}</a>
             <a href="#capability">{copy.capability}</a>
             <a href="#result">{copy.shopResult}</a>
-            <Link href="/contact">{copy.bookDemo}</Link>
+            <LocaleLink href="/contact">{copy.bookDemo}</LocaleLink>
           </nav>
         }
       />
@@ -46,9 +48,9 @@ export default async function ProductDetailPage({ params }: Props) {
         <div className="panel prose" id="intro">
           <h2>{copy.moduleIntro}</h2>
           <p>{item.body}</p>
-          <Link className="text-link" href="/contact">
+          <LocaleLink className="text-link" href="/contact">
             {copy.bookThisModule}
-          </Link>
+          </LocaleLink>
         </div>
         <aside className="side-stack">
           <div className="side-card" id="capability">

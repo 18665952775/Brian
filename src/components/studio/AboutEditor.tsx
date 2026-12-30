@@ -3,10 +3,11 @@
 import type { AboutContent } from "@/content/types";
 import { SaveForm } from "@/components/studio/SaveForm";
 
-export function AboutEditor({ about }: { about: AboutContent }) {
+export function AboutEditor({ about, locale = "zh" }: { about: AboutContent; locale?: "zh" | "en" }) {
   return (
     <SaveForm
       documentKey="about"
+      locale={locale}
       buildValue={(data) => ({
         ...about,
         kicker: String(data.get("kicker") ?? "").trim(),

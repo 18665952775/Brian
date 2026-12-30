@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { Solution } from "@/content/types";
 import { lines, SaveForm } from "@/components/studio/SaveForm";
 
-export function SolutionsEditor({ solutions }: { solutions: Solution[] }) {
+export function SolutionsEditor({ solutions, locale = "zh" }: { solutions: Solution[]; locale?: "zh" | "en" }) {
   const [items, setItems] = useState(solutions);
   const [index, setIndex] = useState(0);
   const current = items[index];
@@ -15,7 +15,43 @@ export function SolutionsEditor({ solutions }: { solutions: Solution[] }) {
   }
 
   return (
-    <SaveForm documentKey="solutions" buildValue={() => items}>
+    <SaveForm documentKey="solutions" locale={locale} buildValue={() => items}>
+      <p>
+        <button
+          type="button"
+          onClick={() => {
+            setItems((list) => [
+              ...list,
+              {
+                slug: `solution-${Date.now()}`,
+                code: "NEW",
+                name: "新方案",
+                summary: "请填写摘要",
+                body: "请填写说明",
+                pains: ["现场问题"],
+                approach: ["进入方式"],
+              },
+            ]);
+            setIndex(items.length);
+          }}
+        >
+          新增方案
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            if (items.length < 2) return;
+            setItems((list) => list.filter((_, itemIndex) => itemIndex !== index));
+            setIndex(0);
+          }}
+        >
+          删除当前方案
+        </button>
+      </p>
+      <label>
+        路径标识
+        <input value={current.slug} onChange={(event) => patch({ slug: event.target.value })} />
+      </label>
       <label>
         选择方案
         <select value={index} onChange={(event) => setIndex(Number(event.target.value))}>

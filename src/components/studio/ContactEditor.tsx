@@ -3,10 +3,11 @@
 import type { ContactPageContent } from "@/content/types";
 import { SaveForm } from "@/components/studio/SaveForm";
 
-export function ContactEditor({ contactPage }: { contactPage: ContactPageContent }) {
+export function ContactEditor({ contactPage, locale = "zh" }: { contactPage: ContactPageContent; locale?: "zh" | "en" }) {
   return (
     <SaveForm
       documentKey="contactPage"
+      locale={locale}
       buildValue={(data) => ({
         kicker: String(data.get("kicker") ?? "").trim(),
         headline: String(data.get("headline") ?? "").trim(),

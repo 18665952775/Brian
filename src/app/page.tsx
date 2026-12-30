@@ -1,23 +1,51 @@
-import Link from "next/link";
+import type { Metadata } from "next";
 import { HeroCarousel } from "@/components/HeroCarousel";
+import { LocaleLink } from "@/components/LocaleLink";
 import { ModuleSwitch } from "@/components/ModuleSwitch";
 import { Photo } from "@/components/Photo";
 import { getPublicCatalog } from "@/lib/content";
 import { getUi } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
-import { casePhoto, homeModulePhoto, photos, solutionPhoto } from "@/lib/media";
+import { casePhoto, homeModulePhoto, homeModuleSlot, solutionPhoto } from "@/lib/media";
+import { photoForSlot } from "@/lib/media-store";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const catalog = await getPublicCatalog();
+  return pageMetadata({
+    title: catalog.site.legalName,
+    description: catalog.home.lead || catalog.site.tagline,
+    path: "/",
+  });
+}
 
 export default async function HomePage() {
   const locale = await getLocale();
   const copy = getUi(locale);
   const { home, products, solutions, cases } = await getPublicCatalog();
+  const slides = await Promise.all([0, 1, 2, 3].map((index) => photoForSlot(`hero.${index}`)));
+  const solutionPhotos = Object.fromEntries(
+    await Promise.all(solutions.map(async (item) => [item.slug, await photoForSlot(`solution.${item.slug}`, solutionPhoto(item.slug))])),
+  );
+  const casePhotos = Object.fromEntries(
+    await Promise.all(cases.map(async (item) => [item.slug, await photoForSlot(`case.${item.slug}`, casePhoto(item.slug))])),
+  );
+  const moduleItems = await Promise.all(
+    products.map(async (item) => ({
+      slug: item.slug,
+      name: item.name,
+      summary: item.summary,
+      capabilities: item.capabilities,
+      photo: await photoForSlot(homeModuleSlot(item.slug), homeModulePhoto(item.slug)),
+    })),
+  );
 
   return (
     <main>
       <section className="home-hero">
         <h1 className="sr-only">{home.headline}</h1>
         <HeroCarousel
-          slides={[photos.digitalWorkshop, photos.bigData, photos.iot, photos.agv]}
+          slides={slides}
           sampleLabel={copy.sampleImage}
           prevLabel={copy.heroPrev}
           nextLabel={copy.heroNext}
@@ -30,13 +58,8 @@ export default async function HomePage() {
         tabLabel={copy.heroEntries}
         entryLabel={copy.enterModule}
         sampleLabel={copy.sampleImage}
-        items={products.map((item) => ({
-          slug: item.slug,
-          name: item.name,
-          summary: item.summary,
-          capabilities: item.capabilities,
-          photo: homeModulePhoto(item.slug),
-        }))}
+        locale={locale}
+        items={moduleItems}
       />
 
       <section className="band">
@@ -47,11 +70,11 @@ export default async function HomePage() {
           </div>
           <div className="scene-card-row">
             {solutions.map((item) => (
-              <Link className="scene-card" href={`/solutions/${item.slug}`} key={item.slug}>
-                <Photo photo={solutionPhoto(item.slug)} />
+              <LocaleLink className="scene-card" href={`/solutions/${item.slug}`} key={item.slug}>
+                <Photo photo={solutionPhotos[item.slug]} />
                 <h3>{item.name}</h3>
                 <p>{item.summary}</p>
-              </Link>
+              </LocaleLink>
             ))}
           </div>
         </div>
@@ -66,12 +89,12 @@ export default async function HomePage() {
           <div className="case-card-row">
             {cases.map((item) => (
               <article className="case-card" key={item.slug}>
-                <Photo photo={casePhoto(item.slug)} />
+                <Photo photo={casePhotos[item.slug]} />
                 <h3>{item.title}</h3>
                 <p>{item.summary}</p>
-                <Link className="text-link" href={`/cases/${item.slug}`}>
+                <LocaleLink className="text-link" href={`/cases/${item.slug}`}>
                   {copy.readCase}
-                </Link>
+                </LocaleLink>
               </article>
             ))}
           </div>

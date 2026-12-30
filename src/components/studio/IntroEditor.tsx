@@ -6,13 +6,16 @@ import { SaveForm } from "@/components/studio/SaveForm";
 export function IntroEditor({
   documentKey,
   intro,
+  locale = "zh",
 }: {
   documentKey: Extract<DocumentKey, "productsIntro" | "solutionsIntro" | "casesIntro" | "insightsIntro">;
   intro: { kicker: string; headline: string; lead: string };
+  locale?: "zh" | "en";
 }) {
   return (
     <SaveForm
       documentKey={documentKey}
+      locale={locale}
       buildValue={(data) => ({
         kicker: String(data.get("kicker") ?? "").trim(),
         headline: String(data.get("headline") ?? "").trim(),

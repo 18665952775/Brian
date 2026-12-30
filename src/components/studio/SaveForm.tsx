@@ -5,10 +5,12 @@ import type { DocumentKey } from "@/content/types";
 
 export function SaveForm({
   documentKey,
+  locale = "zh",
   buildValue,
   children,
 }: {
   documentKey: DocumentKey;
+  locale?: "zh" | "en";
   buildValue: (data: FormData) => unknown;
   children: ReactNode;
 }) {
@@ -24,7 +26,7 @@ export function SaveForm({
       const response = await fetch("/api/studio", {
         method: "PUT",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ key: documentKey, value }),
+        body: JSON.stringify({ key: documentKey, value, locale }),
       });
       if (!response.ok) {
         const payload = (await response.json()) as { error?: string };

@@ -48,7 +48,10 @@ export function HeaderTools({
         body: JSON.stringify({ locale: next }),
       });
       onSwitch?.();
-      window.location.reload();
+      const path = window.location.pathname;
+      const bare = path === "/en" || path.startsWith("/en/") ? path.slice(3) || "/" : path;
+      const nextPath = next === "en" ? (bare === "/" ? "/en" : `/en${bare}`) : bare;
+      window.location.href = `${nextPath}${window.location.search}`;
     } finally {
       setPending(false);
     }
@@ -58,7 +61,7 @@ export function HeaderTools({
     <div className="header-tools">
       <form
         className="header-search"
-        action="/search"
+        action={locale === "en" ? "/en/search" : "/search"}
         method="get"
         role="search"
         onSubmit={() => onSwitch?.()}

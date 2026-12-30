@@ -3,10 +3,11 @@
 import type { SiteContent } from "@/content/types";
 import { SaveForm } from "@/components/studio/SaveForm";
 
-export function SiteEditor({ site }: { site: SiteContent }) {
+export function SiteEditor({ site, locale = "zh" }: { site: SiteContent; locale?: "zh" | "en" }) {
   return (
     <SaveForm
       documentKey="site"
+      locale={locale}
       buildValue={(data) => ({
         ...site,
         legalName: String(data.get("legalName") ?? "").trim(),
