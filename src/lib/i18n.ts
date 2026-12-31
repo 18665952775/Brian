@@ -1,5 +1,6 @@
 import type { Catalog, Product } from "@/content/types";
 import { productTree, splitSystemName } from "@/lib/products";
+import { solutionExtras } from "@/content/solution-flows";
 import seed from "@/content/seed.json";
 import seedEn from "@/content/seed.en.json";
 import type { Locale } from "@/lib/locale";
@@ -71,6 +72,14 @@ const ui = {
     bookDemo: "预约演示",
     bookThisModule: "预约演示这一模块",
     solutionKicker: "行业方案 · 示例",
+    solutionKickerPlain: "行业方案",
+    flowStep: "工序",
+    flowRepair: "维修",
+    flowReturn: "返回",
+    flowReturnBack: "返回前序工序",
+    flowReturnSame: "返回本工序",
+    flowCount: "共 {n} 道工序",
+    flowStage: "阶段 {n}",
     alignFirst: "实施时先对齐",
     solutionBody: "方案说明",
     commonPains: "常见现场问题",
@@ -134,7 +143,7 @@ const ui = {
     heroPrev: "上一张",
     heroNext: "下一张",
     heroSlide: "首屏影像",
-    industries: ["SMT贴片", "移动电源", "物流", "电子组装", "机加与模具", "离散装配", "装备制造", "批次型制造", "芯片分选与测试", "其他"],
+    industries: ["SMT贴片", "移动电源", "智能物流", "电子组装", "机加与模具", "离散装配", "装备制造", "批次型制造", "芯片分选与测试", "其他"],
   },
   en: {
     skip: "Skip to content",
@@ -199,6 +208,14 @@ const ui = {
     bookDemo: "Book a demo",
     bookThisModule: "Book a demo of this module",
     solutionKicker: "Industry solution · sample",
+    solutionKickerPlain: "Industry solution",
+    flowStep: "Step",
+    flowRepair: "Repair",
+    flowReturn: "Return to",
+    flowReturnBack: "Returns to an earlier step",
+    flowReturnSame: "Returns to the same step",
+    flowCount: "{n} steps",
+    flowStage: "Stage {n}",
     alignFirst: "Align these first",
     solutionBody: "Solution notes",
     commonPains: "Common shop-floor problems",
@@ -262,7 +279,7 @@ const ui = {
     heroPrev: "Previous image",
     heroNext: "Next image",
     heroSlide: "Hero image",
-    industries: ["SMT placement", "Power banks", "Warehouse logistics", "Electronics assembly", "Machining and tooling", "Discrete assembly", "Equipment manufacturing", "Batch manufacturing", "Chip sorting and test", "Other"],
+    industries: ["SMT placement", "Power banks", "Smart logistics", "Electronics assembly", "Machining and tooling", "Discrete assembly", "Equipment manufacturing", "Batch manufacturing", "Chip sorting and test", "Other"],
   },
 } as const;
 
@@ -367,7 +384,11 @@ export function searchCatalog(catalog: Catalog, locale: Locale, query: string, s
   }
   for (const item of catalog.solutions) {
     const raw = source.solutions.find((entry) => entry.slug === item.slug) ?? item;
-    if (matches(q, [item.name, item.summary, item.body, raw.name, raw.summary, raw.body, ...item.pains, ...raw.pains, ...item.approach, ...raw.approach])) {
+    const extra = solutionExtras(item.slug, locale);
+    const extras = extra
+      ? [extra.badge, ...extra.flows.flatMap((flow) => [flow.title, ...flow.stages.flatMap((stage) => stage.steps.map((step) => step.name))])]
+      : [];
+    if (matches(q, [item.name, item.summary, item.body, raw.name, raw.summary, raw.body, ...item.pains, ...raw.pains, ...item.approach, ...raw.approach, ...extras])) {
       hits.push({ href: `/solutions/${item.slug}`, title: item.name, summary: item.summary, kind: copy.kindSolution });
     }
   }

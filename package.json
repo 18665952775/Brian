@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "build": "next build && node scripts/migrate.mjs",
+    "build": "node scripts/bundle-migrations.mjs && next build && node scripts/migrate.mjs",
+    "migrations": "node scripts/bundle-migrations.mjs",
     "start": "next start",
     "preview": "node scripts/preview.mjs",
     "lint": "eslint"

@@ -26,10 +26,12 @@ npm run preview -- --port 3000 --hostname 127.0.0.1
 
 页面配图在 `public/images/`，均为本站生成的示例影像，不是赛意或其他厂商的照片。画面角落标注「示例影像」。内容管理仍只更新文案和条目，配图按模块、方案、案例和资讯的固定标识对应。
 
+移动电源方案（`power-bank`）的认证标注、产线与车间配图和两张流程图定义在 `src/content/solution-flows.ts`，按路径标识显示，后台保存文案时会保留。
+
 ## 构建
 
 ```bash
 npm run build
 ```
 
-构建结束后会在已配置数据库时执行 `migrations/`。
+构建结束后会在已配置数据库时执行 `migrations/`。服务启动后的首次查询也会补跑尚未应用的迁移，结果可在 `/studio/ops` 查看。新增迁移后运行 `npm run migrations`，把迁移内容打包进 `src/lib/migrations.generated.ts` 并一起提交。

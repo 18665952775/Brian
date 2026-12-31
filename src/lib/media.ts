@@ -5,6 +5,10 @@ export type PhotoRef = {
   alt: string;
   width: number;
   height: number;
+  /** Product shot whose subject must stay fully in frame. */
+  framed?: boolean;
+  /** CSS object-position that keeps the subject in frame when cropped. */
+  focus?: string;
 };
 
 function shot(file: string, alt: string, width: number, height: number): PhotoRef {
@@ -29,7 +33,12 @@ export const photos = {
   digitalWorkshop: shot("digital-workshop", "示例影像：数字化车间里的协作机器人和检测工位", 1280, 720),
   bigData: shot("factory-big-data", "示例影像：俯瞰产线的生产大数据监控室", 1280, 720),
   iot: shot("factory-iot", "示例影像：产线上的物联网传感器与手持终端", 1280, 720),
-  agv: shot("smart-agv", "示例影像：车间通道里运送料箱的智能AGV", 1280, 720),
+  agv: { ...shot("agv-laser", "示例影像：车间通道里运送料箱的潜伏式搬运机器人，车头发出激光导航光束", 1280, 720), focus: "50% 85%" },
+  logistics: { ...shot("smart-logistics", "示例影像：潜伏式搬运机器人驮运货架，车头发出激光导航光束", 1280, 720), focus: "50% 90%" },
+  smt: shot("smt-line", "示例影像：贴片车间里成排的贴片机与料盘", 1280, 720),
+  powerBank: { ...shot("power-bank", "示例影像：三款充电宝和一根充电线", 1280, 720), framed: true },
+  powerBankLine: shot("power-bank-auto-line", "示例影像：移动电源车间全自动生产线", 1024, 576),
+  powerBankWorkshop: shot("power-bank-workshop", "示例影像：移动电源车间里成排的测试柜", 1024, 576),
 } as const satisfies Record<string, PhotoRef>;
 
 const productPhotos: Record<string, PhotoRef> = {
@@ -51,9 +60,9 @@ const productPhotos: Record<string, PhotoRef> = {
 };
 
 const solutionPhotos: Record<string, PhotoRef> = {
-  smt: photos.line,
-  "power-bank": photos.factory,
-  logistics: photos.kitting,
+  smt: photos.smt,
+  "power-bank": photos.powerBank,
+  logistics: photos.logistics,
   electronics: photos.line,
   machining: photos.machining,
   assembly: photos.factory,
