@@ -6,8 +6,9 @@ import { Photo } from "@/components/Photo";
 import { getPublicCatalog } from "@/lib/content";
 import { getUi } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
-import { casePhoto, homeModulePhoto, homeModuleSlot, solutionPhoto } from "@/lib/media";
-import { photoForSlot } from "@/lib/media-store";
+import { casePhoto, solutionPhoto } from "@/lib/media";
+import { photoForSlot, productImage } from "@/lib/media-store";
+import { productTree, splitSystemName } from "@/lib/products";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -31,12 +32,16 @@ export default async function HomePage() {
     await Promise.all(cases.map(async (item) => [item.slug, await photoForSlot(`case.${item.slug}`, casePhoto(item.slug))])),
   );
   const moduleItems = await Promise.all(
-    products.map(async (item) => ({
-      slug: item.slug,
-      name: item.name,
-      summary: item.summary,
-      capabilities: item.capabilities,
-      photo: await photoForSlot(homeModuleSlot(item.slug), homeModulePhoto(item.slug)),
+    productTree(products).map(async ({ system, modules }) => ({
+      slug: system.slug,
+      name: system.name,
+      ...splitSystemName(system.name),
+      summary: system.summary,
+      links:
+        modules.length > 0
+          ? modules.map((item) => ({ label: item.name, href: `/products/${item.slug}` }))
+          : system.capabilities.map((label) => ({ label, href: `/products/${system.slug}` })),
+      photo: await productImage(products, system.slug, "home"),
     })),
   );
 
@@ -56,7 +61,7 @@ export default async function HomePage() {
       <ModuleSwitch
         title={copy.products}
         tabLabel={copy.heroEntries}
-        entryLabel={copy.enterModule}
+        entryLabel={copy.enterSystem}
         sampleLabel={copy.sampleImage}
         locale={locale}
         items={moduleItems}

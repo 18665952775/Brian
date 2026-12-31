@@ -4,8 +4,8 @@ import { Photo } from "@/components/Photo";
 import { getPublicCatalog } from "@/lib/content";
 import { getUi } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
-import { productPhoto } from "@/lib/media";
-import { photoForSlot } from "@/lib/media-store";
+import { photoForSlot, productImage } from "@/lib/media-store";
+import { productTree } from "@/lib/products";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,8 +20,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ProductsPage() {
   const copy = getUi(await getLocale());
   const { productsIntro, products } = await getPublicCatalog();
+  const tree = productTree(products);
   const productPhotos = Object.fromEntries(
-    await Promise.all(products.map(async (item) => [item.slug, await photoForSlot(`product.${item.slug}`, productPhoto(item.slug))])),
+    await Promise.all(tree.map(async ({ system }) => [system.slug, await productImage(products, system.slug, "product")])),
   );
 
   return (
@@ -44,26 +45,36 @@ export default async function ProductsPage() {
             <p className="section-note">{copy.productsNote}</p>
           </div>
           <div className="scene-tabs">
-            {products.map((item) => (
+            {tree.map(({ system: item }) => (
               <a href={`#scene-${item.slug}`} key={item.slug}>
                 {item.name}
               </a>
             ))}
           </div>
           <div className="scene-stack">
-            {products.map((item, index) => (
+            {tree.map(({ system: item, modules }, index) => (
               <article className={index % 2 === 1 ? "scene-block is-reverse" : "scene-block"} id={`scene-${item.slug}`} key={item.slug}>
                 <div className="scene-copy">
                   <p className="kicker">{item.code}</p>
                   <h3>{item.name}</h3>
                   <p>{item.summary}</p>
-                  <ul>
-                    {item.capabilities.map((capability) => (
-                      <li key={capability}>{capability}</li>
-                    ))}
-                  </ul>
+                  {modules.length > 0 ? (
+                    <ul className="scene-modules" aria-label={copy.systemModules}>
+                      {modules.map((child) => (
+                        <li key={child.slug}>
+                          <LocaleLink href={`/products/${child.slug}`}>{child.name}</LocaleLink>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <ul>
+                      {item.capabilities.map((capability) => (
+                        <li key={capability}>{capability}</li>
+                      ))}
+                    </ul>
+                  )}
                   <LocaleLink className="btn ghost" href={`/products/${item.slug}`}>
-                    {copy.enterModule}
+                    {copy.enterSystem}
                   </LocaleLink>
                 </div>
                 <Photo photo={productPhotos[item.slug]} />

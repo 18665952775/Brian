@@ -12,7 +12,7 @@ export function PageHero({
   plate,
   image,
 }: {
-  kicker: string;
+  kicker: ReactNode;
   title: string;
   lead?: string;
   meta?: string;

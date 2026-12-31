@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getPublicCatalog } from "@/lib/content";
 import { getUi } from "@/lib/i18n";
+import { productTree } from "@/lib/products";
 import { getLocale, localeInfo } from "@/lib/locale";
 import "./globals.css";
 
@@ -71,9 +72,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           site={catalog.site}
           locale={locale}
           childrenByHref={{
-            "/products": catalog.products.map((item) => ({
-              href: `/products/${item.slug}`,
-              label: item.name,
+            "/products": productTree(catalog.products).map(({ system, modules }) => ({
+              href: `/products/${system.slug}`,
+              label: system.name,
+              nested: modules.map((item) => `/products/${item.slug}`),
             })),
             "/solutions": catalog.solutions.map((item) => ({
               href: `/solutions/${item.slug}`,

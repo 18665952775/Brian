@@ -1,4 +1,5 @@
-import type { Catalog } from "@/content/types";
+import type { Catalog, Product } from "@/content/types";
+import { productTree, splitSystemName } from "@/lib/products";
 import seed from "@/content/seed.json";
 import seedEn from "@/content/seed.en.json";
 import type { Locale } from "@/lib/locale";
@@ -48,7 +49,13 @@ const ui = {
     insights: "资讯",
     insightsNote: "实施前后反复出现的判断",
     products: "产品模块",
-    productsNote: "按现场分工展开，再回到同一张工单",
+    productsNote: "覆盖生产、仓储、设备、作业指导与数据采集",
+    enterSystem: "查看系统",
+    systemIntro: "系统说明",
+    systemModules: "功能模块",
+    systemModulesNote: "各模块读写同一套工单与批次数据，可按需分期上线",
+    otherModules: "同系统其他模块",
+    bookThisSystem: "预约演示这一系统",
     viewSolution: "查看方案",
     readFull: "阅读全文",
     deliveryCheck: "交付核对 · 示例",
@@ -170,7 +177,13 @@ const ui = {
     insights: "Insights",
     insightsNote: "Judgments that come up before and after implementation",
     products: "Product modules",
-    productsNote: "Follow shop-floor roles, then return to the same work order",
+    productsNote: "Production, warehousing, equipment, work instructions, and data collection",
+    enterSystem: "View system",
+    systemIntro: "System overview",
+    systemModules: "Modules",
+    systemModulesNote: "Modules share the same order and lot data and can go live in stages",
+    otherModules: "Other modules in this system",
+    bookThisSystem: "Book a demo of this system",
     viewSolution: "View solution",
     readFull: "Read full article",
     deliveryCheck: "Delivery check · sample",
@@ -333,10 +346,23 @@ export function searchCatalog(catalog: Catalog, locale: Locale, query: string, s
       hits.push({ href: page.href, title: page.shown.headline, summary: page.shown.lead, kind: copy.kindPage });
     }
   }
-  for (const item of catalog.products) {
+  const productText = (item: Product) => {
     const raw = source.products.find((entry) => entry.slug === item.slug) ?? item;
-    if (matches(q, [item.name, item.summary, item.body, raw.name, raw.summary, raw.body, ...item.capabilities, ...raw.capabilities, ...item.outcomes, ...raw.outcomes])) {
-      hits.push({ href: `/products/${item.slug}`, title: item.name, summary: item.summary, kind: copy.kindProduct });
+    return [item, raw].flatMap((entry) => [entry.name, entry.summary, entry.body, ...entry.capabilities, ...entry.outcomes]);
+  };
+  for (const { system, modules, merged } of productTree(catalog.products)) {
+    if (matches(q, [system, ...merged].flatMap(productText))) {
+      hits.push({ href: `/products/${system.slug}`, title: system.name, summary: system.summary, kind: copy.kindProduct });
+    }
+    for (const item of modules) {
+      if (matches(q, productText(item))) {
+        hits.push({
+          href: `/products/${item.slug}`,
+          title: item.name,
+          summary: item.summary,
+          kind: `${splitSystemName(system.name).short} · ${copy.systemModules}`,
+        });
+      }
     }
   }
   for (const item of catalog.solutions) {

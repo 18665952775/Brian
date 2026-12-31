@@ -1,6 +1,10 @@
 import type { MetadataRoute } from "next";
 import { getCatalog } from "@/lib/content";
+import { productTree } from "@/lib/products";
 import { siteUrl } from "@/lib/site-url";
+
+// Migrations run after the build, so the sitemap must be read at request time.
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const catalog = await getCatalog();
@@ -14,7 +18,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/about",
     "/contact",
     "/search",
-    ...catalog.products.map((item) => `/products/${item.slug}`),
+    ...productTree(catalog.products).flatMap(({ system, modules }) =>
+      [system, ...modules].map((item) => `/products/${item.slug}`),
+    ),
     ...catalog.solutions.map((item) => `/solutions/${item.slug}`),
     ...catalog.cases.map((item) => `/cases/${item.slug}`),
     ...catalog.insights.map((item) => `/insights/${item.slug}`),

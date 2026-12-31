@@ -2,6 +2,7 @@ import { LocaleLink } from "@/components/LocaleLink";
 import type { Catalog, SiteContent } from "@/content/types";
 import type { UiCopy } from "@/lib/i18n";
 import type { Locale } from "@/lib/locale";
+import { productTree } from "@/lib/products";
 
 export function SiteFooter({
   site,
@@ -37,7 +38,7 @@ export function SiteFooter({
         <nav className="footer-col footer-products" aria-label={copy.footerProducts}>
           <p className="footer-heading">{copy.footerProducts}</p>
           <ul className="footer-links">
-            {catalog.products.map((item) => (
+            {productTree(catalog.products).map(({ system: item }) => (
               <li key={item.slug}>
                 <LocaleLink href={`/products/${item.slug}`}>{item.name}</LocaleLink>
               </li>

@@ -33,6 +33,11 @@ export const photos = {
 } as const satisfies Record<string, PhotoRef>;
 
 const productPhotos: Record<string, PhotoRef> = {
+  mes: photos.line,
+  iwms: photos.agv,
+  ems: photos.machining,
+  esop: photos.desk,
+  iot: photos.iot,
   planning: photos.desk,
   execution: photos.line,
   material: photos.kitting,
@@ -78,22 +83,6 @@ export function productPhoto(slug: string) {
   return photoFor(productPhotos, slug, photos.line);
 }
 
-const homeModulePhotos: Record<string, PhotoRef> = {
-  planning: photos.desk,
-  execution: photos.line,
-  material: photos.kitting,
-  quality: photos.quality,
-  equipment: photos.machining,
-  integration: photos.pda,
-  kanban: photos.factory,
-  repair: photos.quality,
-  auxiliary: photos.iot,
-  wms: photos.agv,
-};
-
-export function homeModulePhoto(slug: string) {
-  return photoFor(homeModulePhotos, slug, photos.line);
-}
 
 export function solutionPhoto(slug: string) {
   return photoFor(solutionPhotos, slug);

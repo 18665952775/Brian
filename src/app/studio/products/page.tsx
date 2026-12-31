@@ -15,9 +15,9 @@ export default async function StudioProductsPage({
     <main>
       <h1>产品模块</h1>
       <StudioLocaleBar locale={locale} path="/studio/products" />
-      <IntroEditor documentKey="productsIntro" intro={productsIntro} locale={locale} />
-      <h2>模块条目</h2>
-      <ProductsEditor products={products} locale={locale} />
+      <IntroEditor key={`intro-${locale}`} documentKey="productsIntro" intro={productsIntro} locale={locale} />
+      <h2>系统与模块条目</h2>
+      <ProductsEditor key={locale} products={products} locale={locale} />
     </main>
   );
 }

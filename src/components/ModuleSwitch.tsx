@@ -9,8 +9,10 @@ import type { Locale } from "@/lib/locales";
 export type ModuleSwitchItem = {
   slug: string;
   name: string;
+  short: string;
+  full: string;
   summary: string;
-  capabilities: string[];
+  links: { label: string; href: string }[];
   photo: PhotoRef;
 };
 
@@ -61,7 +63,8 @@ export function ModuleSwitch({
                 tab?.focus();
               }}
             >
-              {item.name}
+              <span className="module-tab-short">{item.short}</span>
+              {item.full ? <span className="module-tab-full">{item.full}</span> : null}
             </button>
           ))}
         </div>
@@ -75,12 +78,15 @@ export function ModuleSwitch({
             <h3>{current.name}</h3>
             <p>{current.summary}</p>
             <nav className="module-switch-links" aria-label={entryLabel}>
-              {current.capabilities.map((capability) => (
-                <Link key={capability} href={localeHref(locale, `/products/${current.slug}`)} prefetch>
-                  {capability}
+              {current.links.map((link) => (
+                <Link key={link.label} href={localeHref(locale, link.href)} prefetch>
+                  {link.label}
                 </Link>
               ))}
             </nav>
+            <Link className="module-switch-entry" href={localeHref(locale, `/products/${current.slug}`)} prefetch>
+              {entryLabel} →
+            </Link>
           </div>
           <figure className="photo module-switch-photo">
             <img

@@ -3,6 +3,7 @@ import { LocaleLink } from "@/components/LocaleLink";
 import { getCatalog, getPublicCatalog } from "@/lib/content";
 import { getUi, searchCatalog } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
+import { productTree } from "@/lib/products";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -80,12 +81,28 @@ export default async function SearchPage({
           </ul>
           <h2>{copy.products}</h2>
           <ul className="search-browse-links">
-            {catalog.products.map((item) => (
-              <li key={item.slug}>
-                <LocaleLink href={`/products/${item.slug}`}>{item.name}</LocaleLink>
+            {productTree(catalog.products).map(({ system }) => (
+              <li key={system.slug}>
+                <LocaleLink href={`/products/${system.slug}`}>{system.name}</LocaleLink>
               </li>
             ))}
           </ul>
+          {productTree(catalog.products)
+            .filter(({ modules }) => modules.length > 0)
+            .map(({ system, modules }) => (
+              <div className="search-browse-group" key={system.slug}>
+                <h3>
+                  {system.name} · {copy.systemModules}
+                </h3>
+                <ul className="search-browse-links">
+                  {modules.map((item) => (
+                    <li key={item.slug}>
+                      <LocaleLink href={`/products/${item.slug}`}>{item.name}</LocaleLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           <h2>{copy.solutions}</h2>
           <ul className="search-browse-links">
             {catalog.solutions.map((item) => (
