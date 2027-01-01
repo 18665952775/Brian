@@ -24,7 +24,7 @@ function shot(file: string, alt: string, width: number, height: number): PhotoRe
 
 export const photos = {
   factory: shot("factory-hall", "示例影像：明亮的装配车间", 1280, 720),
-  line: shot("production-line", "示例影像：电路板在产线上装配", 1280, 720),
+  line: shot("production-line", "示例影像：贴片车间里成排的模块化贴片机，机台前装着飞达与料盘", 1280, 720),
   pda: shot("pda-scan", "示例影像：用手持终端扫描工位物料", 1152, 864),
   quality: shot("quality-inspection", "示例影像：在检验台查看电路板", 1152, 864),
   desk: shot("control-desk", "示例影像：车间控制台与产线看板", 1280, 720),
